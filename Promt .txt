@@ -1,48 +1,25 @@
-Actúa como un Arquitecto de Software Android Senior. Tu objetivo es auditar el código fuente real de este repositorio (Plexoh) y consolidar TODA la documentación en un único archivo `README.md` actualizado, preciso y completo, eliminando únicamente los documentos de planificación y notas antiguas que ya no deben estar dispersos.
+Aplica las siguientes mejoras en el repositorio actual (cdg3888/Plexoh-Update) SIN ejecutar gradle, SIN compilar y SIN lanzar pruebas todavía. Respeta las reglas de arquitectura descritas en README.md.
 
-### REGLAS ESTRICTAS DE SOLO LECTURA SOBRE EL CÓDIGO:
-1. **PROHIBIDO compilar o ejecutar Gradle:** No ejecutes `./gradlew`, `assembleDebug`, `testDebugUnitTest`, `lint` ni ningún comando de compilación o pruebas.
-2. **PROHIBIDO modificar código fuente o configuración:** No crees, edites ni elimines archivos `.kt`, `.java`, `.xml`, `.gradle.kts`, `.toml`, `.properties`, `.pro`, `.json` ni `AndroidManifest.xml`.
-3. **CONSERVAR `Promt .txt`:** No elimines ni modifiques el archivo `Promt .txt` (es el archivo contenedor de instrucciones del proyecto).
-4. **Únicos cambios permitidos en el repositorio:**
-   - Reescribir `README.md`.
-   - Añadir `"- *.txt"` en `paths-ignore` dentro de `.github/workflows/release-apk.yml` (y `build-apk.yml` si tiene `paths-ignore`).
-   - Eliminar `CAMBIOS_REALIZADOS.txt`, `PLAN_REPARACION_ESCUDO_Y_CAST.md`, `PLEXOH_PLAN_MEJORAS.md` y `docs/ARQUITECTURA_Y_ESTADO.md`.
+Realiza los cambios en este orden:
 
----
+1. Actualizador APK y referencias al repositorio (cdg3888/Plexoh-Update):
+   - En GitHubAppUpdateManager.kt, actualiza las constantes de URLs de GitHub Releases para apuntar a `cdg3888/Plexoh-Update` (o muévelas a un campo en BuildConfig dentro de `app/build.gradle.kts` con valor por defecto `"cdg3888/Plexoh-Update"` para facilitar futuros forks).
+   - Limpia de `SUPPORTED_ABIS` la arquitectura `armeabi-v7a`, dejando únicamente `arm64-v8a` para coincidir con Gradle.
+   - Revisa `README.md` y archivos de configuración por si queda alguna mención a repositorios anteriores (`Plexoh--V12` o `PLEXOH-V18`) y actualízala a `cdg3888/Plexoh-Update`.
 
-### Instrucciones paso a paso:
+2. Workflows de GitHub Actions (.github/workflows/):
+   - En el workflow de Android CI, agrega el evento `pull_request` hacia `main` para permitir que el flujo de Dependabot funcione en los PRs de este repositorio.
+   - En el workflow de publicación de APK (`release-apk.yml`), añade un paso antes de subir la release que calcule el checksum SHA-256 del APK generado y suba ese archivo `.sha256` como adjunto junto con el instalador.
 
-1. **Auditoría estática del código real vs. documentación actual:**
-   - Inspecciona la estructura real de paquetes en `app/src/main/java/com/cdgapp/plexoh/`, `app/build.gradle.kts`, `gradle/libs.versions.toml` y `app/src/test/`.
-   - Lee el contenido actual de:
-     - `README.md`
-     - `CAMBIOS_REALIZADOS.txt`
-     - `PLAN_REPARACION_ESCUDO_Y_CAST.md`
-     - `PLEXOH_PLAN_MEJORAS.md`
-     - `docs/ARQUITECTURA_Y_ESTADO.md`
-   - Verifica en el código fuente qué funcionalidades, motores, migraciones de base de datos, flujos de reproducción, descargadores y pruebas están **realmente implementados hoy**, descartando cualquier plan obsoleto o código que ya no exista.
-   - En `.github/workflows/release-apk.yml` (y `build-apk.yml` si aplica), añade `"- *.txt"` dentro de `paths-ignore` para que editar `Promt .txt` o eliminar archivos `.txt` no dispare compilaciones ni Releases innecesarias.
+3. Consistencia en el límite de descargas simultáneas:
+   - Ajusta el limitador de descargas (`DownloadConcurrencyLimiter`) para que su rango máximo coincida con `1..3`, igual que las preferencias y la pantalla de ajustes.
 
-2. **Reescritura integral de `README.md` (única fuente de verdad):**
-   Reemplaza el contenido de `README.md` para que sea claro, escaneable y técnico, conteniendo toda la información necesaria para entender el proyecto hoy y evitar romper cosas en el futuro:
-   - **Descripción general y estado actual de la app (V18):** Qué es Plexoh y resumen de sus capacidades reales.
-   - **Funcionalidades activas por módulo:**
-     - Navegador integrado, Shield (bloqueo de red/cosmético), gestión de cookies y modo incógnito.
-     - Media Sniffer avanzado (detección pasiva DOM, HLS/DASH, imágenes HD, filtros de duración).
-     - Extracción y descargas (NewPipeExtractor, yt-dlp/FFmpeg, TurboHttpDownloader, descarga masiva/Bulk, Instagram/Facebook fotos/carruseles, deduplicación canónica).
-     - YouTube Hub, Shorts (auto-avance, doblaje/audio, sugerencias) y Music Hub (Hi-Res/Lossless, ecualizador).
-     - Estrategia inteligente de reproductores (enrutamiento entre Media3 y LibVLC, fallbacks de códecs Exynos VP9/AV1, PiP y conmutación exclusiva `PlaybackCoordinationBus`).
-     - Biblioteca local, Room DB (versión actual del esquema y migraciones), respaldos JSON y Cast (Chromecast / DLNA).
-     - Personalización (catálogo de temas) y actualizador vía GitHub Releases.
-   - **Arquitectura y mapa de paquetes:** Estructura real de `com.cdgapp.plexoh` (`capture`, `data`, `di`, `domain`, `security`, `ui`, `test`) indicando las clases clave de cada capa.
-   - **Reglas críticas y decisiones de arquitectura (Para evitar errores futuros):** Lista concreta de restricciones técnicas descubiertas y resueltas en el proyecto (ej. por qué local va a LibVLC y red a Media3, manejo de `AndroidView` con `key` y `onRelease` en Compose, límites de colecciones/caché, ejecución cancelable de `yt-dlp`, manejo de cookies `flush()`, etc.).
-   - **Requisitos, configuración de CI/CD y Releases:** Versiones exactas (`libs.versions.toml`), secretos requeridos en GitHub Actions (`KEYSTORE_BASE64`, etc.) y descripción de la suite de pruebas existente en `app/src/test/`.
-   - **Pendientes reales o limitaciones conocidas:** Solo aquello que siga pendiente en el código actual (por ejemplo, validaciones físicas de Cast o DASH con cabeceras).
+4. Diagnóstico y manejo seguro de Cast / DLNA:
+   - Revisa `LocalStreamHeaderProxy` (especialmente su modo LAN) y `GoogleDlnaScreencastProvider` para verificar por qué en dispositivos físicos se detectan los televisores pero no inicia la transmisión (comprueba binding de IP local, puertos, cabeceras HTTP/DLNA y MIME types).
+   - Si el medio a enviar es un manifiesto DASH (`.mpd`) con cabeceras o tiene pista de audio separada (`pairedAudioUrl`), bloquea el envío directo y notifica claramente al usuario en la interfaz que ese formato no soporta Cast directo.
 
-3. **Eliminación de archivos redundantes:**
-   - Una vez volcada toda la información útil en `README.md`, **elimina** del repositorio únicamente los siguientes archivos:
-     - `CAMBIOS_REALIZADOS.txt`
-     - `PLAN_REPARACION_ESCUDO_Y_CAST.md`
-     - `PLEXOH_PLAN_MEJORAS.md`
-     - `docs/ARQUITECTURA_Y_ESTADO.md` (y la carpeta `docs/` si queda vacía).
+5. Creación de la suite de pruebas (app/src/test/java/com/cdgapp/plexoh/):
+   - Crea la carpeta de tests unitarios ausente usando las dependencias ya declaradas en Gradle (JUnit4, Robolectric, Coroutines Test y MockWebServer).
+   - Añade pruebas unitarias clave para evitar regresiones en: el filtrado del escudo (`RuleMatcher` / `RealShieldFilterProvider`), el normalizador de enlaces (`SocialUrlNormalizer`), la estrategia híbrida de reproductores (`SmartPlayerStrategy`), el detector de medios (`Sniffer`), las migraciones de Room (v1 a v8) y los ViewModels principales.
+
+Al finalizar, dame un resumen detallado de lo encontrado en el punto 4 (Cast) y una lista de los archivos creados o editados, sin ejecutar `./gradlew`.
