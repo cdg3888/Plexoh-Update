@@ -48,7 +48,7 @@ jobs:
           distribution: "temurin"
 
       - name: Configurar Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Cachear JARs de Robolectric
         uses: actions/cache@v4
@@ -101,7 +101,7 @@ jobs:
           distribution: "temurin"
 
       - name: Configurar Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Cachear JARs de Robolectric
         uses: actions/cache@v4
@@ -154,7 +154,7 @@ jobs:
           distribution: "temurin"
 
       - name: Configurar Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Permisos a Gradle
         run: chmod +x ./gradlew
@@ -232,7 +232,7 @@ jobs:
           distribution: "temurin"
 
       - name: Configurar Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Permisos a Gradle
         run: chmod +x ./gradlew
@@ -293,7 +293,7 @@ jobs:
           distribution: "temurin"
 
       - name: Configurar Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       - name: Permisos a Gradle
         run: chmod +x ./gradlew
