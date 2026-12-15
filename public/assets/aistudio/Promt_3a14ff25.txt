@@ -1,0 +1,49 @@
+Actúa como un Arquitecto de Software Senior especializado en desarrollo Android, motores WebView, bloqueo de red/anuncios y protocolos de transmisión local (Google Cast / Chromecast y DLNA/UPnP).
+
+REGLA ESTRICTA DE EJECUCIÓN:
+- MODO SOLO LECTURA.
+- NO modifiques, crees ni elimines ningún archivo.
+- NO ejecutes comandos de compilación, Gradle, build ni pruebas.
+- Limítate exclusivamente a leer, rastrear el código fuente y entregar un informe técnico detallado.
+
+CONTEXTO DEL PROBLEMA:
+En mi app tengo una pantalla llamada "Escudo y Motores" con múltiples interruptores activos, y un módulo "Transmitir a TV" (Chromecast / Smart TVs DLNA). Sin embargo:
+1. Los banners y anuncios siguen apareciendo (solo desaparecen si configuro dns.adguard.com a nivel de sistema en el teléfono).
+2. No funcionan: "Bloquear Anuncios", "Bloquear Popups Emergentes", "Bloquear Pestañas en Segundo Plano", "Bloquear Anuncios al Reproducir Video", "Blindaje Estricto de Red", "Bloquear Rastreadores", "Bloquear Cookies de Terceros" ni "Anti-Huella Digital y WebRTC".
+3. "Bloquear Redirecciones por Clic" sí funciona, pero no guarda la preferencia cuando el usuario le da "Permitir" a un sitio específico.
+4. La función "Transmitir a TV" no detecta Chromecast ni dispositivos similares, y arroja el error: "Exceeded maximum number of wifi locks".
+
+OBJETIVO DE LA AUDITORÍA (Responder punto por punto):
+
+1. **Motor de Navegación Base:**
+   - Identifica qué motor web utiliza el proyecto (ej. `android.webkit.WebView`, GeckoView, Chromium embebido, etc.) y en qué clases se inicializa y configura.
+
+2. **Auditoría de "Escudo y Motores" (Interruptor por Interruptor):**
+   - Rastrea las preferencias/flags asociadas a cada opción de la pantalla "Escudo y Motores":
+     * Bloquear Anuncios
+     * Bloquear Popups Emergentes
+     * Bloquear Pestañas en Segundo Plano
+     * Bloquear Redirecciones por Clic
+     * Bloquear Anuncios al Reproducir Video
+     * Blindaje Estricto de Red
+     * Bloquear Rastreadores
+     * Bloquear Cookies de Terceros
+     * Anti-Huella Digital y WebRTC
+   - Para cada uno, indica:
+     a) En qué archivo está su lógica (si existe).
+     b) Por qué **no está surtiendo efecto** en la práctica (ej. switches que solo guardan en SharedPreferences pero no están conectados al WebViewClient/WebChromeClient, listas de hosts vacías o sin cargar, `shouldInterceptRequest` sin implementar o mal filtrado, scripts JS que se inyectan tarde en `onPageFinished` en lugar de `onPageStarted` / `addDocumentStartJavaScript`, etc.).
+     c) Qué hace falta a nivel de arquitectura para replicar internamente el filtrado de dominios que logra un DNS como `dns.adguard.com` (listas de hosts / EasyList en memoria o Room/SQLite).
+
+3. **Persistencia en Redirecciones y Pestañas en Segundo Plano:**
+   - Ubica el código exacto que intercepta y bloquea las "Redirecciones por Clic" (que sí funciona).
+   - Verifica cómo maneja la acción "Permitir" del usuario y qué estructura de almacenamiento usa el proyecto (SharedPreferences, DataStore, Room/SQLite) para poder guardar una lista blanca (whitelist) por dominio y evitar que vuelva a preguntar en ese sitio.
+
+4. **Auditoría de "Transmitir a TV" (Chromecast + DLNA y WifiLock):**
+   - Rastrea el diálogo/módulo "Transmitir a TV" y los servicios/managers de descubrimiento de dispositivos.
+   - **Fallo de WifiLock:** Encuentra dónde se crea y adquiere `WifiManager.WifiLock` o `MulticastLock`. Explica por qué se está superando el límite del sistema operativo (`Exceeded maximum number of wifi locks` — ej. se crea una instancia nueva en un bucle, cada vez que se abre el modal o en cada escaneo sin reutilizar ni liberar con `.release()`).
+   - **Fallo de Chromecast:** Verifica si está integrado el SDK oficial de Google Cast (`com.google.android.gms:play-services-cast-framework` / `MediaRouter`) o si solo hay un buscador SSDP/DLNA manual, y por qué no detecta dispositivos Chromecast en la red local (permisos `NEARBY_WIFI_DEVICES` / `ACCESS_FINE_LOCATION`, falta de `CastOptionsProvider`, filtros de `MediaRouteSelector`, o bloqueo por el error de WifiLock).
+
+5. **Plan de Reparación (Solo Diagnóstico y Pasos, SIN código aún):**
+   - Presenta un resumen ordenado de las correcciones necesarias antes de que te autorice a modificar archivos.
+
+Reitero: No edites ningún archivo ni compiles el proyecto. Espera mi confirmación después de leer el informe.

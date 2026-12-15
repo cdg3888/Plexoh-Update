@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Plexoh</string>
+    <string name="share_capture_label">Guardar en cola Plexoh</string>
+    <string name="share_download_label">Descargar con Plexoh</string>
+    <string name="capture_mode_channel_name">Modo Captura Plexoh</string>
+    <string name="capture_mode_channel_desc">Notificación persistente para capturar enlaces copiados en cola</string>
+    <string name="capture_mode_title">Modo Captura activo</string>
+    <string name="capture_mode_action_grab">+ Capturar copiado</string>
+    <string name="capture_mode_action_queue">Ver lista</string>
+    <string name="capture_mode_action_stop">Detener</string>
+    <string name="capture_queue_title">Cola de Captura</string>
+    <string name="playback_channel_name">Reproductor Plexoh</string>
+    <string name="playback_channel_desc">Controles de reproducción de audio y música en segundo plano</string>
+    <string name="biometric_prompt_title">Desbloquear Plexoh</string>
+    <string name="biometric_prompt_subtitle">Confirma tu huella, rostro o PIN para continuar</string>
+    <string name="pip_action_play_pause">Reproducir o pausar</string>
+</resources>

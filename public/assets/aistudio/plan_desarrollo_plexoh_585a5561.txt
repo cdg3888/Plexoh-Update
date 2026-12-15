@@ -1,0 +1,141 @@
+# PLAN DE DESARROLLO, CORRECCIÓN DE ERRORES Y REFACTORIZACIÓN — PLEXOH (ANDROID)
+
+## REGLAS ESTRICTAS DE EJECUCIÓN (OBLIGATORIO CUMPLIR)
+1. Compatibilidad total con el código base: Analiza primero la estructura actual del proyecto (Jetpack Compose, Media3/ExoPlayer, YoutubeDLMediaEngine, NewPipeMediaEngine, MediaDownloadWorker). Todos los cambios y nuevas funciones deben respetar estrictamente la arquitectura, patrones, librerías y convenciones existentes para garantizar compatibilidad y estabilidad.
+2. NO COMPILAR EL PROYECTO: Bajo ninguna circunstancia ejecutes comandos de compilación o construcción (./gradlew build, assembleDebug, etc.). Limítate exclusivamente a editar, crear y refactorizar el código fuente.
+3. Documentación continua en README.md: A medida que avances, guarda y actualiza en el archivo README.md de la raíz del proyecto un registro detallado de cada fase completada, especificando qué errores se corrigieron, qué funciones nuevas se integraron y qué archivos se modificaron. Al terminar todas las fases, consolida en el mismo README.md el resumen completo de todo el trabajo realizado.
+
+================================================================================
+FASE 1: ANÁLISIS Y CORRECCIÓN DE ERRORES CRÍTICOS (LOGS)
+================================================================================
+Antes de implementar nuevas funciones, revisa los registros de errores detectados y aplica las siguientes correcciones en el código base:
+
+1. Crash de Jetpack Compose (IllegalStateException en AndroidViewHolder):
+   - Error detectado: java.lang.IllegalStateException: Cannot insert LayoutNode because it already has a parent (androidx.compose.ui.viewinterop.AndroidViewHolder) al mover o transicionar el reproductor de video entre contenedores/pantallas (AnimatedEnterExit / Box).
+   - Acción: Garantizar que la vista nativa del reproductor (AndroidView / PlayerView) nunca se inserte simultáneamente en dos árboles de composición (por ejemplo, al salir de YouTube Hub hacia el mini-visor de Inicio). Desacoplar la instancia única de ExoPlayer de la vista UI y gestionar adecuadamente su ciclo de vida o mediante movableContentOf / liberación previa del nodo padre.
+
+2. Fallos en YoutubeDLMediaEngine con publicaciones de solo imágenes / carruseles de Instagram:
+   - Error detectado: ERROR: [Instagram] ... There is no video in this post / No video formats found!, lo que provoca que MediaDownloadWorker marque la tarea como fallida.
+   - Acción: En YoutubeDLMediaEngine, capturar cuando una publicación de Instagram no contenga video y activar automáticamente un motor/extractor alternativo para descargar las imágenes o carruseles de fotos en alta resolución, evitando que falle la descarga.
+
+3. Manejo de Respuestas Vacías / Sesiones en Instagram (empty media response):
+   - Error detectado: ERROR: [Instagram] ... Instagram sent an empty media response. Check if this post is accessible... without being logged-in.
+   - Acción: Interceptar este caso en wrapActionableErrorIfNeeded para etiquetar el enlace como "Requiere inicio de sesión / Cookies" y permitir el uso de cookies del navegador interno o solicitar autenticación limpia al usuario.
+
+4. Errores HTTP 403 Forbidden en descargas genéricas ([generic] ... HTTP Error 403: Forbidden):
+   - Acción: Reforzar las cabeceras HTTP (User-Agent, Referer, cookies de sesión activas) en YoutubeDLMediaEngine para evitar bloqueos 403 al extraer metadatos y descargar recursos directos.
+
+5. Timeouts y fallos de stream en Reproducción (Media3 / NewPipeMediaEngine):
+   - Error detectado: SocketTimeoutException: failed to connect to ... googlevideo.com en DefaultHttpDataSource y No video stream found en NewPipeMediaEngine.resolveShortPlaybackViaYtDlp.
+   - Acción: Aumentar los timeouts de conexión y lectura en DefaultHttpDataSource, añadir lógica de reintento automático ante SocketTimeoutException y mejorar el fallback entre NewPipeMediaEngine y YoutubeDLMediaEngine al resolver streams de Shorts.
+
+*(Guardar avances de la Fase 1 en README.md antes de pasar a la Fase 2).*
+
+================================================================================
+FASE 2: MEJORAS EN YOUTUBE HUB Y SHORTS
+================================================================================
+1. Corrección en Barra de Búsqueda (UI):
+   - Ajustar el padding interno y los márgenes del campo de búsqueda en YouTube Hub y Shorts, ya que actualmente las letras quedan parcialmente cortadas/escondidas al escribir.
+
+2. Descarga Directa según Calidad Predeterminada:
+   - Si el usuario ya tiene configurada una calidad predeterminada en los ajustes (ej. 1080p, 720p, 480p), omitir la ventana emergente de selección de calidad e iniciar la descarga directamente con esa resolución. Aplicar este comportamiento tanto en Videos como en Shorts.
+
+3. Gestión Automática de Idioma y Doblaje en Shorts:
+   - Reproducción: Si un Short está en inglés u otro idioma extranjero, seleccionar y reproducir automáticamente la pista de audio doblada al español (si está disponible).
+   - Descarga: Si el video original ya está en español nativo, descargarlo en su idioma original. Si está en inglés u otro idioma, descargarlo utilizando la pista de doblaje en español (si existe).
+
+4. Sincronización del Buscador (Videos <-> Shorts):
+   - Unificar la consulta de búsqueda entre ambas pestañas. Si el usuario busca un término en Videos y luego pulsa la pestaña Shorts, debe mostrarse automáticamente la búsqueda con ese mismo término.
+
+5. Personalización de Sugerencias en Inicio (YouTube Hub):
+   - Añadir una opción de configuración para que el usuario pueda personalizar y elegir qué tipo de sugerencias o categorías quiere ver al abrir YouTube Hub.
+
+6. Sugerencias y Bug Visual de Categorías en Shorts:
+   - Mejorar la carga y relevancia de las sugerencias en el feed de Shorts.
+   - Fix UI: Al activar la opción "Categorías" en los ajustes de Shorts, los botones (Tendencias, Música, Gaming, Humor, etc.) quedan fijos sobre la pantalla tapando el video. Rediseñar su disposición (ej. barra superior integrada, colapsable o con auto-ocultamiento) para que no estorben la visualización del video.
+
+*(Guardar avances de la Fase 2 en README.md antes de pasar a la Fase 3).*
+
+================================================================================
+FASE 3: REPRODUCTOR EN SEGUNDO PLANO (MENÚ PRINCIPAL / INICIO)
+================================================================================
+1. Continuidad del Mini-Reproductor al Volver Atrás:
+   - Al presionar el botón "Atrás" mientras se reproduce un video en YouTube Hub, el reproductor pasa al mini-visor de la pantalla Inicio, pero actualmente la reproducción se corta. Corregir para que el video siga reproduciéndose sin cortes y añadir mejoras inspiradas en NewPipe / Float Tube (controles fluidos, modo ventana flotante/PiP).
+
+2. Conmutación Exclusiva entre YouTube Hub y Music Hub:
+   - Implementar un gestor centralizado para el reproductor de la pantalla Inicio: si hay un video de YouTube Hub en el mini-visor y el usuario reproduce una pista en Music Hub (y vuelve al menú principal o cambia de pestaña), detener el video anterior y reemplazarlo por el reproductor de audio de Music Hub (y viceversa), evitando que ambos se reproduzcan a la vez o generen interferencias.
+
+*(Guardar avances de la Fase 3 en README.md antes de pasar a la Fase 4).*
+
+================================================================================
+FASE 4: DESCARGA MASIVA (BULK DOWNLOAD)
+================================================================================
+1. Autocompletado del Nombre de Carpeta desde .txt:
+   - Al importar enlaces mediante Abrir .txt (ej. videos.txt), asignar automáticamente el nombre de ese archivo (sin la extensión .txt) al campo "Nombre de la carpeta", reemplazando el texto por defecto MiLote.
+
+2. Pre-análisis y Clasificación de Enlaces:
+   - Antes de iniciar la descarga masiva, analizar los enlaces cargados (Facebook / Instagram) y separarlos visualmente en dos grupos o secciones:
+     * Enlaces Públicos (listos para descargar).
+     * Enlaces Privados / Que requieren inicio de sesión.
+
+3. Nueva Función — Descarga de Imágenes (Facebook e Instagram):
+   - Ampliar el analizador y descargador para detectar y descargar imágenes/fotos a partir de enlaces de Facebook (además de Instagram), integrándolo tanto en descargas individuales como masivas.
+
+*(Guardar avances de la Fase 4 en README.md antes de pasar a la Fase 5).*
+
+================================================================================
+FASE 5: BIBLIOTECA Y REPRODUCTORES INTERNOS
+================================================================================
+1. Nueva Pestaña/Botón "Descargando":
+   - Añadir un botón o pestaña llamada Descargando en los filtros de Biblioteca para visualizar exclusivamente los archivos que están en cola o descargándose actualmente.
+
+2. Corrección de Filtros de Categorías (Video, Música, etc.):
+   - Reparar el filtrado por tipo de archivo en Biblioteca. Actualmente las pestañas Video y Música no filtran los elementos y muestran exactamente lo mismo que Todo.
+
+3. Mejoras en el Reproductor de Video:
+   - Ampliar el reproductor de video de la biblioteca para incluir:
+     * Modo Pantalla Completa adaptable (tanto para videos verticales como horizontales).
+     * Visualización de información técnica del archivo (códec de video/audio, resolución, tamaño, etc.).
+
+4. Rediseño del Reproductor de Audio:
+   - Reemplazar la interfaz básica actual del reproductor de audio por un reproductor completo y moderno que incorpore un Ecualizador integrado y mejores controles de reproducción.
+
+*(Guardar avances de la Fase 5 en README.md antes de pasar a la Fase 6).*
+
+================================================================================
+FASE 6: MEDIA SNIFFER AVANZADO
+================================================================================
+1. Detector y Filtro de Imágenes en Alta Resolución:
+   - Añadir detección de imágenes dentro de las páginas navegadas (siguiendo la misma lógica del detector HLS/m3u8), con filtro por resolución mínima (ej. 1080p o superior).
+
+2. Detección Pasiva de Videos (Sin darle Play):
+   - Rastrear el DOM y las peticiones de red de la página cargada para detectar automáticamente todos los videos disponibles (.mp4, streams, etc.) sin necesidad de que el usuario inicie la reproducción.
+
+3. Filtro por Duración (Tiempo):
+   - Incorporar un filtro de tiempo mínimo/rango en los ajustes del Sniffer para descartar clips cortos, anuncios o archivos irrelevantes.
+
+4. Optimización del Detector HLS / .m3u8:
+   - Filtrar y ocultar los enlaces .m3u8 que contengan únicamente audio cuando se busquen videos.
+   - Extraer y mostrar la miniatura (thumbnail) de cada flujo HLS/m3u8 detectado, utilizando también la presencia de imagen como criterio para diferenciar flujos de video frente a flujos de solo audio.
+
+*(Guardar avances de la Fase 6 en README.md antes de pasar a la Fase 7).*
+
+================================================================================
+FASE 7: AJUSTES Y PERSONALIZACIÓN VISUAL (TEMAS)
+================================================================================
+1. Menú Desplegable (Dropdown) para Temas:
+   - Sustituir la cuadrícula actual de botones en "Acento visual" por un menú desplegable compacto para evitar que ocupe demasiado espacio vertical en la pantalla de Ajustes.
+
+2. Ampliación Masiva de Temas Visuales:
+   - Integrar un catálogo extenso de temas y paletas de colores nuevas, incluyendo:
+     * Estilos Futuristas / Cyberpunk / Neón.
+     * Modos de Alto Contraste.
+     * Variantes de Modo Oscuro con acentos y resaltados llamativos (combinaciones con verde, naranja, cian, ámbar, violeta, etc.).
+
+*(Guardar avances de la Fase 7 y el resumen final completo de todas las fases en README.md).*
+
+================================================================================
+VERIFICACIÓN FINAL
+================================================================================
+- Confirma que NO se ejecutó ningún comando de compilación.
+- Confirma que el archivo README.md contiene el registro detallado de todas las correcciones y mejoras implementadas en cada fase.

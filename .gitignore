@@ -1,0 +1,24 @@
+# Archivos compilados y cache local
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+build/
+.gradle/
+.kotlin/
+
+# Configuracion local de IDE y SDK
+local.properties
+.idea/
+*.iml
+.cxx/
+captures/
+
+# Archivos temporales y logs
+logs_diagnostico/
+*.log
+

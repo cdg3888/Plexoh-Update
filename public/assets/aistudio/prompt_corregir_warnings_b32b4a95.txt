@@ -1,0 +1,59 @@
+Actúa como un desarrollador Senior de Android y Kotlin. Analiza la siguiente lista de advertencias (`warnings`) generadas en nuestro pipeline de CI (`:app:compileDebugKotlin`) y corrige el código fuente de raíz para eliminarlas por completo.
+
+REGLAS DE EJECUCIÓN (Obligatorias):
+
+1. NO ejecutes Gradle ni intentes compilar: La compilación se realiza externamente en GitHub Actions. Limítate únicamente a leer los archivos involucrados y aplicar las ediciones necesarias en el código.
+2. PROHIBIDO ocultar advertencias: No uses anotaciones `@Suppress`, `@SuppressWarnings`, ni modifiques reglas del linter o `build.gradle`. Si alguna librería externa realmente no tiene reemplazo moderno, detente y consúltamelo antes de hacer nada.
+3. Iconos de Compose (`AutoMirrored`): Reemplaza todos los iconos obsoletos de `Icons.Rounded.*` (`VolumeUp`, `VolumeOff`, `PlaylistPlay`, `PlaylistAdd`, `OpenInNew`, `Login`) por su equivalente en `Icons.AutoMirrored.Rounded.*` y actualiza los `import` correspondientes (elimina los imports viejos que queden sin uso para no generar nuevos warnings).
+4. Condiciones redundantes (`Condition is always 'true'`): Inspecciona las líneas exactas reportadas. Simplifica o elimina las validaciones innecesarias (como chequeos de nulidad sobre tipos no nulos o expresiones booleanas siempre verdaderas) asegurando que la lógica original del negocio no cambie.
+5. APIs y campos obsoletos (`Deprecated in Java`):
+   - En `NewPipeMediaEngine.kt`, revisa la definición de la clase del stream de NewPipe Extractor en las dependencias del proyecto y reemplaza los campos obsoletos `isVideoOnly` y `resolution` por sus métodos getter vigentes (`isVideoOnly()` / `getResolution()` según corresponda en la versión instalada).
+   - En `PlexohWebView.kt`, elimina `databaseEnabled` (obsoleto desde API 19 y sin efecto actual).
+   - En `CastPickerSheet.kt`, reemplaza `setAlwaysVisible(...)` por la API vigente del SDK de Cast / MediaRouter.
+6. Revisión final de sintaxis: Antes de terminar, verifica cada archivo editado para asegurarte de que no queden imports huérfanos, referencias rotas ni errores de tipado que puedan fallar en GitHub Actions.
+
+LOG DE ADVERTENCIAS A CORREGIR:
+
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:1202:35 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:1208:35 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:1226:63 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:1227:66 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:1234:49 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:1242:40 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:1245:47 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:1308:32 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:2007:26 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:2609:47 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:2629:45 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:2636:30 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:2644:30 'field isVideoOnly: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:2666:55 'field resolution: String!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/engines/newpipe/NewPipeMediaEngine.kt:2674:48 'field resolution: String!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/playback/LibVlcVideoSupport.kt:67:53 Condition is always 'true'.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/data/playback/YouTubeHubPlaybackManager.kt:513:44 Condition is always 'true'.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/components/CastPickerSheet.kt:328:25 'fun setAlwaysVisible(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/components/LibVlcVideoPlayerPanel.kt:734:55 'val Icons.Rounded.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.VolumeUp.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/components/MusicHubSheet.kt:851:36 'val Icons.Rounded.PlaylistPlay: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.PlaylistPlay.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/browser/BrowserScreen.kt:363:61 Condition is always 'true'.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/browser/PlexohWebView.kt:582:25 'var databaseEnabled: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/bulk/BulkDownloadScreen.kt:719:61 'val Icons.Rounded.Login: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.Login.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/bulk/BulkDownloadViewModel.kt:163:65 Condition is always 'true'.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/bulk/BulkDownloadViewModel.kt:172:70 Condition is always 'true'.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/bulk/BulkDownloadViewModel.kt:202:65 Condition is always 'true'.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/bulk/BulkDownloadViewModel.kt:211:80 Condition is always 'true'.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/home/HomeScreen.kt:772:72 'val Icons.Rounded.VolumeOff: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.VolumeOff.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/home/HomeScreen.kt:772:101 'val Icons.Rounded.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.VolumeUp.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/library/LibraryScreen.kt:386:44 'val Icons.Rounded.PlaylistAdd: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.PlaylistAdd.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/library/LibraryScreen.kt:700:56 'val Icons.Rounded.PlaylistPlay: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.PlaylistPlay.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/library/LibraryScreen.kt:1072:40 'val Icons.Rounded.PlaylistPlay: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.PlaylistPlay.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/settings/SettingsScreen.kt:416:65 'val Icons.Rounded.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.OpenInNew.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/shield/ShieldAndEnginesScreen.kt:321:38 'val Icons.Rounded.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.OpenInNew.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/shorts/ShortsScreen.kt:1834:24 Condition is always 'true'.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/shorts/ShortsScreen.kt:2373:48 'val Icons.Rounded.VolumeOff: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.VolumeOff.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/shorts/ShortsScreen.kt:2373:77 'val Icons.Rounded.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.VolumeUp.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/shorts/ShortsScreen.kt:2418:36 'val Icons.Rounded.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.OpenInNew.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/shorts/ShortsScreen.kt:3106:63 'val Icons.Rounded.VolumeOff: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.VolumeOff.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/shorts/ShortsScreen.kt:3106:92 'val Icons.Rounded.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.VolumeUp.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/shorts/ShortsViewModel.kt:1709:48 Condition is always 'true'.
+w: file:///home/runner/work/PLEXOH-V18/PLEXOH-V18/app/src/main/java/com/cdgapp/plexoh/ui/screens/shorts/YouTubeHubDetailsSheet.kt:265:48 'val Icons.Rounded.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.OpenInNew.

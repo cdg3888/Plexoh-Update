@@ -1,0 +1,18 @@
+Actúa como un programador experto senior en Android, Kotlin, Jetpack Compose, Coroutines y testing unitario (JUnit4, Robolectric).
+El entorno de compilación y pruebas corre en GitHub Actions (./gradlew testDebugUnitTest), por lo que tienes estrictamente prohibido ejecutar comandos de Gradle o intentar compilar localmente.
+Ya pasaron 98 de 100 pruebas. Solo quedan estos 2 fallos por java.lang.AssertionError:
+1. PlaybackCoordinationAndUiSmokeTest -> libraryScreenSwitchesTabsAndFiltersSearchWithoutDuplicateKeyCrash
+	• Falla en línea 379 (java.lang.AssertionError).
+	• (Pista: Revisa la aserción de nodos/textos en Compose UI tras cambiar de pestaña o filtrar la búsqueda en la pantalla Library).
+2. ShieldAndBrowserAutomationTest -> incognitoModeDisablesStorageAndExcludesIncognitoTabsFromPersistence
+	• Falla en línea 355 (java.lang.AssertionError).
+	• (Pista: Revisa qué estado de almacenamiento o lista de pestañas persistidas está evaluando esa aserción cuando el modo incógnito está activo).
+
+Flujo obligatorio (Análisis estático -> Corrección -> Registro):
+
+1. Lee el código completo de PlaybackCoordinationAndUiSmokeTest.kt (alrededor de la línea 379), ShieldAndBrowserAutomationTest.kt (alrededor de la línea 355) y las clases de producción/UI involucradas en ambos flujos.
+2. Explícame la causa raíz de ambos AssertionError (qué valor o estado se esperaba vs. qué está devolviendo realmente el código).
+3. Verifica la existencia real de símbolos: Confirma que cada clase, método, propiedad o matcher de Compose que uses exista en el proyecto antes de editar.
+4. Aplica la corrección mínima en producción o en el test según corresponda a la lógica esperada, sin debilitar ni borrar las aserciones.
+5. Audita manualmente imports, tipos y null-safety en los archivos modificados para que compilen limpios a la primera en GitHub Actions.
+6. Actualiza CAMBIOS_REALIZADOS.txt: Lee primero el archivo CAMBIOS_REALIZADOS.txt para respetar su formato y estructura actual, y agrega al final (sin borrar ni sobrescribir el historial previo) un nuevo bloque detallando los archivos modificados, el motivo de cada cambio y la solución aplicada para estos 2 tests.

@@ -1,0 +1,125 @@
+2026-12-10 16:22:59.982 [YouTubeHub/Media3] Fallo de decodificador (ERROR_CODE_DECODING_FAILED); cambiando automáticamente a H.264/AVC: MediaCodecVideoRenderer error, index=0, format=Format(12, null, null, video/x-vnd.on2.vp9, vp09.00.40.08, 1522178, null, [720, 1280, 60.0, ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+androidx.media3.exoplayer.ExoPlaybackException: MediaCodecVideoRenderer error, index=0, format=Format(12, null, null, video/x-vnd.on2.vp9, vp09.00.40.08, 1522178, null, [720, 1280, 60.0, ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:641)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loop(Looper.java:237)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: androidx.media3.exoplayer.video.MediaCodecVideoDecoderException: Decoder failed: OMX.Exynos.vp9.dec
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.createDecoderException(MediaCodecVideoRenderer.java:2105)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:899)
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.render(MediaCodecVideoRenderer.java:1094)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork(ExoPlayerImplInternal.java:1138)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:562)
+	... 3 more
+Caused by: java.lang.IllegalStateException
+	at android.media.MediaCodec.native_dequeueOutputBuffer(Native Method)
+	at android.media.MediaCodec.dequeueOutputBuffer(MediaCodec.java:2789)
+	at androidx.media3.exoplayer.mediacodec.SynchronousMediaCodecAdapter.dequeueOutputBufferIndex(SynchronousMediaCodecAdapter.java:112)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.drainOutputBuffer(MediaCodecRenderer.java:1990)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:875)
+	... 6 more
+
+2026-12-10 16:23:09.093 [YouTubeHub/Media3] Fallo de decodificador (ERROR_CODE_DECODING_FAILED); cambiando automáticamente a H.264/AVC: MediaCodecVideoRenderer error, index=0, format=Format(12, null, null, video/x-vnd.on2.vp9, vp09.00.40.08, 2526385, null, [720, 1280, 60.0, ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+androidx.media3.exoplayer.ExoPlaybackException: MediaCodecVideoRenderer error, index=0, format=Format(12, null, null, video/x-vnd.on2.vp9, vp09.00.40.08, 2526385, null, [720, 1280, 60.0, ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:641)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loop(Looper.java:237)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: androidx.media3.exoplayer.video.MediaCodecVideoDecoderException: Decoder failed: OMX.Exynos.vp9.dec
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.createDecoderException(MediaCodecVideoRenderer.java:2105)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:899)
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.render(MediaCodecVideoRenderer.java:1094)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork(ExoPlayerImplInternal.java:1138)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:562)
+	... 3 more
+Caused by: java.lang.IllegalStateException
+	at android.media.MediaCodec.native_dequeueOutputBuffer(Native Method)
+	at android.media.MediaCodec.dequeueOutputBuffer(MediaCodec.java:2789)
+	at androidx.media3.exoplayer.mediacodec.SynchronousMediaCodecAdapter.dequeueOutputBufferIndex(SynchronousMediaCodecAdapter.java:112)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.drainOutputBuffer(MediaCodecRenderer.java:1990)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:875)
+	... 6 more
+
+2026-12-10 16:23:54.800 [YouTubeHub/Media3] Error de reproducción: Unexpected runtime error
+androidx.media3.exoplayer.ExoPlaybackException: Unexpected runtime error
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:721)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loop(Looper.java:237)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: java.lang.IllegalStateException
+	at android.media.MediaCodec.native_setSurface(Native Method)
+	at android.media.MediaCodec.setOutputSurface(MediaCodec.java:2042)
+	at androidx.media3.exoplayer.mediacodec.SynchronousMediaCodecAdapter.setOutputSurface(SynchronousMediaCodecAdapter.java:194)
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.setOutputSurfaceV23(MediaCodecVideoRenderer.java:1964)
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.setOutputSurface(MediaCodecVideoRenderer.java:1954)
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.setOutput(MediaCodecVideoRenderer.java:993)
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.handleMessage(MediaCodecVideoRenderer.java:921)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.deliverMessage(ExoPlayerImplInternal.java:1752)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.sendMessageToTarget(ExoPlayerImplInternal.java:1716)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.sendMessageInternal(ExoPlayerImplInternal.java:1691)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:593)
+	... 3 more
+
+2026-12-10 16:23:56.367 [YouTubeHub/Media3] Fallo de decodificador (ERROR_CODE_DECODING_FAILED); cambiando automáticamente a H.264/AVC: MediaCodecVideoRenderer error, index=0, format=Format(10, null, null, video/x-vnd.on2.vp9, vp09.00.31.08, 1732464, null, [720, 1280, 30.0, ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+androidx.media3.exoplayer.ExoPlaybackException: MediaCodecVideoRenderer error, index=0, format=Format(10, null, null, video/x-vnd.on2.vp9, vp09.00.31.08, 1732464, null, [720, 1280, 30.0, ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:641)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loop(Looper.java:237)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: androidx.media3.exoplayer.video.MediaCodecVideoDecoderException: Decoder failed: OMX.Exynos.vp9.dec
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.createDecoderException(MediaCodecVideoRenderer.java:2105)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:899)
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.render(MediaCodecVideoRenderer.java:1094)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork(ExoPlayerImplInternal.java:1138)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:562)
+	... 3 more
+Caused by: java.lang.IllegalStateException
+	at android.media.MediaCodec.native_dequeueOutputBuffer(Native Method)
+	at android.media.MediaCodec.dequeueOutputBuffer(MediaCodec.java:2789)
+	at androidx.media3.exoplayer.mediacodec.SynchronousMediaCodecAdapter.dequeueOutputBufferIndex(SynchronousMediaCodecAdapter.java:112)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.drainOutputBuffer(MediaCodecRenderer.java:1990)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:875)
+	... 6 more
+
+2026-12-10 16:24:02.316 [YouTubeHub/Media3] Fallo de decodificador (ERROR_CODE_DECODING_FAILED); cambiando automáticamente a H.264/AVC: MediaCodecVideoRenderer error, index=0, format=Format(12, null, null, video/x-vnd.on2.vp9, vp09.00.41.08, 2652864, null, [1080, 1920, 60.0, ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+androidx.media3.exoplayer.ExoPlaybackException: MediaCodecVideoRenderer error, index=0, format=Format(12, null, null, video/x-vnd.on2.vp9, vp09.00.41.08, 2652864, null, [1080, 1920, 60.0, ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:641)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loop(Looper.java:237)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: androidx.media3.exoplayer.video.MediaCodecVideoDecoderException: Decoder failed: OMX.Exynos.vp9.dec
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.createDecoderException(MediaCodecVideoRenderer.java:2105)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:899)
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.render(MediaCodecVideoRenderer.java:1094)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork(ExoPlayerImplInternal.java:1138)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:562)
+	... 3 more
+Caused by: java.lang.IllegalStateException
+	at android.media.MediaCodec.native_dequeueOutputBuffer(Native Method)
+	at android.media.MediaCodec.dequeueOutputBuffer(MediaCodec.java:2789)
+	at androidx.media3.exoplayer.mediacodec.SynchronousMediaCodecAdapter.dequeueOutputBufferIndex(SynchronousMediaCodecAdapter.java:112)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.drainOutputBuffer(MediaCodecRenderer.java:1990)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:875)
+	... 6 more
+
+2026-12-10 16:24:16.664 [YouTubeHub/Media3] Fallo de decodificador (ERROR_CODE_DECODING_FAILED); cambiando automáticamente a H.264/AVC: MediaCodecVideoRenderer error, index=0, format=Format(11, null, null, video/x-vnd.on2.vp9, vp09.00.40.08, 2925584, null, [720, 1280, 60.0, ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+androidx.media3.exoplayer.ExoPlaybackException: MediaCodecVideoRenderer error, index=0, format=Format(11, null, null, video/x-vnd.on2.vp9, vp09.00.40.08, 2925584, null, [720, 1280, 60.0, ColorInfo(BT709, Limited range, SDR SMPTE 170M, false, 8bit Luma, 8bit Chroma)], [-1, -1]), format_supported=YES
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:641)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loop(Looper.java:237)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: androidx.media3.exoplayer.video.MediaCodecVideoDecoderException: Decoder failed: OMX.Exynos.vp9.dec
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.createDecoderException(MediaCodecVideoRenderer.java:2105)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:899)
+	at androidx.media3.exoplayer.video.MediaCodecVideoRenderer.render(MediaCodecVideoRenderer.java:1094)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork(ExoPlayerImplInternal.java:1138)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:562)
+	... 3 more
+Caused by: java.lang.IllegalStateException
+	at android.media.MediaCodec.native_dequeueOutputBuffer(Native Method)
+	at android.media.MediaCodec.dequeueOutputBuffer(MediaCodec.java:2789)
+	at androidx.media3.exoplayer.mediacodec.SynchronousMediaCodecAdapter.dequeueOutputBufferIndex(SynchronousMediaCodecAdapter.java:112)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.drainOutputBuffer(MediaCodecRenderer.java:1990)
+	at androidx.media3.exoplayer.mediacodec.MediaCodecRenderer.render(MediaCodecRenderer.java:875)
+	... 6 more
+

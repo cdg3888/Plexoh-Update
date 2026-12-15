@@ -1,0 +1,48 @@
+Actúa como un Arquitecto de Software Android Senior. Tu objetivo es auditar el código fuente real de este repositorio (Plexoh) y consolidar TODA la documentación en un único archivo `README.md` actualizado, preciso y completo, eliminando únicamente los documentos de planificación y notas antiguas que ya no deben estar dispersos.
+
+### REGLAS ESTRICTAS DE SOLO LECTURA SOBRE EL CÓDIGO:
+1. **PROHIBIDO compilar o ejecutar Gradle:** No ejecutes `./gradlew`, `assembleDebug`, `testDebugUnitTest`, `lint` ni ningún comando de compilación o pruebas.
+2. **PROHIBIDO modificar código fuente o configuración:** No crees, edites ni elimines archivos `.kt`, `.java`, `.xml`, `.gradle.kts`, `.toml`, `.properties`, `.pro`, `.json` ni `AndroidManifest.xml`.
+3. **CONSERVAR `Promt .txt`:** No elimines ni modifiques el archivo `Promt .txt` (es el archivo contenedor de instrucciones del proyecto).
+4. **Únicos cambios permitidos en el repositorio:**
+   - Reescribir `README.md`.
+   - Añadir `"- *.txt"` en `paths-ignore` dentro de `.github/workflows/release-apk.yml` (y `build-apk.yml` si tiene `paths-ignore`).
+   - Eliminar `CAMBIOS_REALIZADOS.txt`, `PLAN_REPARACION_ESCUDO_Y_CAST.md`, `PLEXOH_PLAN_MEJORAS.md` y `docs/ARQUITECTURA_Y_ESTADO.md`.
+
+---
+
+### Instrucciones paso a paso:
+
+1. **Auditoría estática del código real vs. documentación actual:**
+   - Inspecciona la estructura real de paquetes en `app/src/main/java/com/cdgapp/plexoh/`, `app/build.gradle.kts`, `gradle/libs.versions.toml` y `app/src/test/`.
+   - Lee el contenido actual de:
+     - `README.md`
+     - `CAMBIOS_REALIZADOS.txt`
+     - `PLAN_REPARACION_ESCUDO_Y_CAST.md`
+     - `PLEXOH_PLAN_MEJORAS.md`
+     - `docs/ARQUITECTURA_Y_ESTADO.md`
+   - Verifica en el código fuente qué funcionalidades, motores, migraciones de base de datos, flujos de reproducción, descargadores y pruebas están **realmente implementados hoy**, descartando cualquier plan obsoleto o código que ya no exista.
+   - En `.github/workflows/release-apk.yml` (y `build-apk.yml` si aplica), añade `"- *.txt"` dentro de `paths-ignore` para que editar `Promt .txt` o eliminar archivos `.txt` no dispare compilaciones ni Releases innecesarias.
+
+2. **Reescritura integral de `README.md` (única fuente de verdad):**
+   Reemplaza el contenido de `README.md` para que sea claro, escaneable y técnico, conteniendo toda la información necesaria para entender el proyecto hoy y evitar romper cosas en el futuro:
+   - **Descripción general y estado actual de la app (V18):** Qué es Plexoh y resumen de sus capacidades reales.
+   - **Funcionalidades activas por módulo:**
+     - Navegador integrado, Shield (bloqueo de red/cosmético), gestión de cookies y modo incógnito.
+     - Media Sniffer avanzado (detección pasiva DOM, HLS/DASH, imágenes HD, filtros de duración).
+     - Extracción y descargas (NewPipeExtractor, yt-dlp/FFmpeg, TurboHttpDownloader, descarga masiva/Bulk, Instagram/Facebook fotos/carruseles, deduplicación canónica).
+     - YouTube Hub, Shorts (auto-avance, doblaje/audio, sugerencias) y Music Hub (Hi-Res/Lossless, ecualizador).
+     - Estrategia inteligente de reproductores (enrutamiento entre Media3 y LibVLC, fallbacks de códecs Exynos VP9/AV1, PiP y conmutación exclusiva `PlaybackCoordinationBus`).
+     - Biblioteca local, Room DB (versión actual del esquema y migraciones), respaldos JSON y Cast (Chromecast / DLNA).
+     - Personalización (catálogo de temas) y actualizador vía GitHub Releases.
+   - **Arquitectura y mapa de paquetes:** Estructura real de `com.cdgapp.plexoh` (`capture`, `data`, `di`, `domain`, `security`, `ui`, `test`) indicando las clases clave de cada capa.
+   - **Reglas críticas y decisiones de arquitectura (Para evitar errores futuros):** Lista concreta de restricciones técnicas descubiertas y resueltas en el proyecto (ej. por qué local va a LibVLC y red a Media3, manejo de `AndroidView` con `key` y `onRelease` en Compose, límites de colecciones/caché, ejecución cancelable de `yt-dlp`, manejo de cookies `flush()`, etc.).
+   - **Requisitos, configuración de CI/CD y Releases:** Versiones exactas (`libs.versions.toml`), secretos requeridos en GitHub Actions (`KEYSTORE_BASE64`, etc.) y descripción de la suite de pruebas existente en `app/src/test/`.
+   - **Pendientes reales o limitaciones conocidas:** Solo aquello que siga pendiente en el código actual (por ejemplo, validaciones físicas de Cast o DASH con cabeceras).
+
+3. **Eliminación de archivos redundantes:**
+   - Una vez volcada toda la información útil en `README.md`, **elimina** del repositorio únicamente los siguientes archivos:
+     - `CAMBIOS_REALIZADOS.txt`
+     - `PLAN_REPARACION_ESCUDO_Y_CAST.md`
+     - `PLEXOH_PLAN_MEJORAS.md`
+     - `docs/ARQUITECTURA_Y_ESTADO.md` (y la carpeta `docs/` si queda vacía).

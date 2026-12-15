@@ -1,0 +1,1343 @@
+2026-12-09 09:38:50.613 [Crash] Hilo main: Cannot insert LayoutNode@9e96212 children: 0 measurePolicy: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5@d1891a7 because it already has a parent. This tree: |-LayoutNode@e011654 children: 3 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=0.0, verticalBias=0.0), propagateMinConstraints=false)
+  |-LayoutNode@43c49fd children: 0 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+  |-LayoutNode@2e4c6f2 children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=0.0, verticalBias=0.0), propagateMinConstraints=false)
+    |-LayoutNode@132a143 children: 0 measurePolicy: androidx.compose.foundation.layout.BoxKt$EmptyBoxMeasurePolicy$1@c8343c0
+  |-LayoutNode@90888f9 children: 0 measurePolicy: androidx.compose.foundation.layout.SpacerMeasurePolicy@bf4603e Other tree: |-LayoutNode@d16a691 children: 4 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+  |-LayoutNode@9e96212 children: 0 measurePolicy: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5@d1891a7
+  |-LayoutNode@656fb56 children: 0 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+  |-LayoutNode@e8b49f6 children: 0 measurePolicy: androidx.compose.foundation.layout.SpacerMeasurePolicy@bf4603e
+  |-LayoutNode@c1ba1f7 children: 1 measurePolicy: androidx.compose.animation.AnimatedEnterExitMeasurePolicy@a540e9f
+    |-LayoutNode@f276864 children: 3 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+      |-LayoutNode@6ee1acd children: 3 measurePolicy: RowMeasurePolicy(horizontalArrangement=Arrangement#Start, verticalAlignment=Vertical(bias=0.0))
+        |-LayoutNode@5dda1ce children: 0 measurePolicy: androidx.compose.foundation.text.EmptyMeasurePolicy@38dbec
+        |-LayoutNode@71a0f82 children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=0.0, verticalBias=0.0), propagateMinConstraints=false)
+          |-LayoutNode@75e6693 children: 0 measurePolicy: androidx.compose.foundation.layout.BoxKt$EmptyBoxMeasurePolicy$1@c8343c0
+        |-LayoutNode@f24a6d0 children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=0.0, verticalBias=0.0), propagateMinConstraints=false)
+          |-LayoutNode@24e96c9 children: 0 measurePolicy: androidx.compose.foundation.layout.BoxKt$EmptyBoxMeasurePolicy$1@c8343c0
+      |-LayoutNode@9fed8ef children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=0.0, verticalBias=0.0), propagateMinConstraints=false)
+        |-LayoutNode@f755ffc children: 0 measurePolicy: androidx.compose.foundation.layout.BoxKt$EmptyBoxMeasurePolicy$1@c8343c0
+      |-LayoutNode@120d685 children: 2 measurePolicy: ColumnMeasurePolicy(verticalArrangement=Arrangement#Top, horizontalAlignment=Horizontal(bias=-1.0))
+        |-LayoutNode@c360cda children: 2 measurePolicy: androidx.compose.material3.SliderKt$SliderImpl$2$1@fbfbbb5
+          |-LayoutNode@58a150b children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+            |-LayoutNode@fb67fe8 children: 0 measurePolicy: androidx.compose.foundation.layout.SpacerMeasurePolicy@bf4603e
+          |-LayoutNode@f781ca6 children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+            |-LayoutNode@d42f6e7 children: 0 measurePolicy: androidx.compose.foundation.layout.SpacerMeasurePolicy@bf4603e
+        |-LayoutNode@3795d32 children: 2 measurePolicy: RowMeasurePolicy(horizontalArrangement=Arrangement#SpaceBetween, verticalAlignment=Vertical(bias=0.0))
+          |-LayoutNode@bbe1a83 children: 0 measurePolicy: androidx.compose.foundation.text.EmptyMeasurePolicy@38dbec
+          |-LayoutNode@0576400 children: 2 measurePolicy: RowMeasurePolicy(horizontalArrangement=Arrangement#spacedAligned(8.0.dp, Function2<java.lang.Integer, androidx.compose.ui.unit.LayoutDirection, java.lang.Integer>), verticalAlignment=Vertical(bias=-1.0))
+            |-LayoutNode@dadc439 children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=true)
+              |-LayoutNode@1dc1a7e children: 3 measurePolicy: RowMeasurePolicy(horizontalArrangement=Arrangement#Center, verticalAlignment=Vertical(bias=0.0))
+                |-LayoutNode@63ddbdf children: 0 measurePolicy: androidx.compose.foundation.layout.BoxKt$EmptyBoxMeasurePolicy$1@c8343c0
+                |-LayoutNode@ecec02c children: 0 measurePolicy: androidx.compose.foundation.layout.SpacerMeasurePolicy@bf4603e
+                |-LayoutNode@a9d6af5 children: 0 measurePolicy: androidx.compose.foundation.text.EmptyMeasurePolicy@38dbec
+            |-LayoutNode@a1b608a children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=true)
+              |-LayoutNode@9ce56fb children: 1 measurePolicy: RowMeasurePolicy(horizontalArrangement=Arrangement#Center, verticalAlignment=Vertical(bias=0.0))
+                |-LayoutNode@c7db318 children: 0 measurePolicy: androidx.compose.foundation.text.EmptyMeasurePolicy@38dbec
+java.lang.IllegalStateException: Cannot insert LayoutNode@9e96212 children: 0 measurePolicy: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5@d1891a7 because it already has a parent. This tree: |-LayoutNode@e011654 children: 3 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=0.0, verticalBias=0.0), propagateMinConstraints=false)
+  |-LayoutNode@43c49fd children: 0 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+  |-LayoutNode@2e4c6f2 children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=0.0, verticalBias=0.0), propagateMinConstraints=false)
+    |-LayoutNode@132a143 children: 0 measurePolicy: androidx.compose.foundation.layout.BoxKt$EmptyBoxMeasurePolicy$1@c8343c0
+  |-LayoutNode@90888f9 children: 0 measurePolicy: androidx.compose.foundation.layout.SpacerMeasurePolicy@bf4603e Other tree: |-LayoutNode@d16a691 children: 4 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+  |-LayoutNode@9e96212 children: 0 measurePolicy: androidx.compose.ui.viewinterop.AndroidViewHolder$layoutNode$1$5@d1891a7
+  |-LayoutNode@656fb56 children: 0 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+  |-LayoutNode@e8b49f6 children: 0 measurePolicy: androidx.compose.foundation.layout.SpacerMeasurePolicy@bf4603e
+  |-LayoutNode@c1ba1f7 children: 1 measurePolicy: androidx.compose.animation.AnimatedEnterExitMeasurePolicy@a540e9f
+    |-LayoutNode@f276864 children: 3 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+      |-LayoutNode@6ee1acd children: 3 measurePolicy: RowMeasurePolicy(horizontalArrangement=Arrangement#Start, verticalAlignment=Vertical(bias=0.0))
+        |-LayoutNode@5dda1ce children: 0 measurePolicy: androidx.compose.foundation.text.EmptyMeasurePolicy@38dbec
+        |-LayoutNode@71a0f82 children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=0.0, verticalBias=0.0), propagateMinConstraints=false)
+          |-LayoutNode@75e6693 children: 0 measurePolicy: androidx.compose.foundation.layout.BoxKt$EmptyBoxMeasurePolicy$1@c8343c0
+        |-LayoutNode@f24a6d0 children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=0.0, verticalBias=0.0), propagateMinConstraints=false)
+          |-LayoutNode@24e96c9 children: 0 measurePolicy: androidx.compose.foundation.layout.BoxKt$EmptyBoxMeasurePolicy$1@c8343c0
+      |-LayoutNode@9fed8ef children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=0.0, verticalBias=0.0), propagateMinConstraints=false)
+        |-LayoutNode@f755ffc children: 0 measurePolicy: androidx.compose.foundation.layout.BoxKt$EmptyBoxMeasurePolicy$1@c8343c0
+      |-LayoutNode@120d685 children: 2 measurePolicy: ColumnMeasurePolicy(verticalArrangement=Arrangement#Top, horizontalAlignment=Horizontal(bias=-1.0))
+        |-LayoutNode@c360cda children: 2 measurePolicy: androidx.compose.material3.SliderKt$SliderImpl$2$1@fbfbbb5
+          |-LayoutNode@58a150b children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+            |-LayoutNode@fb67fe8 children: 0 measurePolicy: androidx.compose.foundation.layout.SpacerMeasurePolicy@bf4603e
+          |-LayoutNode@f781ca6 children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=false)
+            |-LayoutNode@d42f6e7 children: 0 measurePolicy: androidx.compose.foundation.layout.SpacerMeasurePolicy@bf4603e
+        |-LayoutNode@3795d32 children: 2 measurePolicy: RowMeasurePolicy(horizontalArrangement=Arrangement#SpaceBetween, verticalAlignment=Vertical(bias=0.0))
+          |-LayoutNode@bbe1a83 children: 0 measurePolicy: androidx.compose.foundation.text.EmptyMeasurePolicy@38dbec
+          |-LayoutNode@0576400 children: 2 measurePolicy: RowMeasurePolicy(horizontalArrangement=Arrangement#spacedAligned(8.0.dp, Function2<java.lang.Integer, androidx.compose.ui.unit.LayoutDirection, java.lang.Integer>), verticalAlignment=Vertical(bias=-1.0))
+            |-LayoutNode@dadc439 children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=true)
+              |-LayoutNode@1dc1a7e children: 3 measurePolicy: RowMeasurePolicy(horizontalArrangement=Arrangement#Center, verticalAlignment=Vertical(bias=0.0))
+                |-LayoutNode@63ddbdf children: 0 measurePolicy: androidx.compose.foundation.layout.BoxKt$EmptyBoxMeasurePolicy$1@c8343c0
+                |-LayoutNode@ecec02c children: 0 measurePolicy: androidx.compose.foundation.layout.SpacerMeasurePolicy@bf4603e
+                |-LayoutNode@a9d6af5 children: 0 measurePolicy: androidx.compose.foundation.text.EmptyMeasurePolicy@38dbec
+            |-LayoutNode@a1b608a children: 1 measurePolicy: BoxMeasurePolicy(alignment=BiasAlignment(horizontalBias=-1.0, verticalBias=-1.0), propagateMinConstraints=true)
+              |-LayoutNode@9ce56fb children: 1 measurePolicy: RowMeasurePolicy(horizontalArrangement=Arrangement#Center, verticalAlignment=Vertical(bias=0.0))
+                |-LayoutNode@c7db318 children: 0 measurePolicy: androidx.compose.foundation.text.EmptyMeasurePolicy@38dbec
+	at androidx.compose.ui.internal.InlineClassHelperKt.throwIllegalStateException(InlineClassHelper.kt:26)
+	at androidx.compose.ui.node.LayoutNode.insertAt$ui_release(LayoutNode.kt:1611)
+	at androidx.compose.ui.node.UiApplier.insertBottomUp(UiApplier.android.kt:31)
+	at androidx.compose.ui.node.UiApplier.insertBottomUp(UiApplier.android.kt:21)
+	at androidx.compose.runtime.changelist.Operation$CopyNodesToNewAnchorLocation.execute(Operation.kt:695)
+	at androidx.compose.runtime.changelist.Operations.executeAndFlushAllPendingOperations(Operations.kt:310)
+	at androidx.compose.runtime.changelist.ChangeList.executeAndFlushAllPendingChanges(ChangeList.kt:81)
+	at androidx.compose.runtime.CompositionImpl.applyChangesInLocked(Composition.kt:984)
+	at androidx.compose.runtime.CompositionImpl.applyLateChanges(Composition.kt:1023)
+	at androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2$1.invoke(Recomposer.kt:700)
+	at androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2$1.invoke(Recomposer.kt:585)
+	at androidx.compose.ui.platform.AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame(AndroidUiFrameClock.android.kt:41)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.performFrameDispatch(AndroidUiDispatcher.android.kt:109)
+	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performFrameDispatch(AndroidUiDispatcher.android.kt:41)
+	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.doFrame(AndroidUiDispatcher.android.kt:69)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:994)
+	at android.view.Choreographer.doCallbacks(Choreographer.java:794)
+	at android.view.Choreographer.doFrame(Choreographer.java:725)
+	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:981)
+	at android.os.Handler.handleCallback(Handler.java:883)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loop(Looper.java:237)
+	at android.app.ActivityThread.main(ActivityThread.java:7948)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1075)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [androidx.compose.runtime.PausableMonotonicFrameClock@50ef55c, androidx.compose.ui.platform.MotionDurationScaleImpl@748b065, StandaloneCoroutine{Cancelling}@2d0113a, AndroidUiDispatcher@4b331eb]
+
+2026-12-09 09:49:09.746 [yt-dlp] Error extracción: ERROR: [generic] 0Lt2Xaoq_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] 0Lt2Xaoq_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:49:09.746 [yt-dlp] Error extracción: ERROR: [generic] qiuRl1IU_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] qiuRl1IU_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:50:25.415 [yt-dlp] Error extracción: ERROR: [generic] ZLE0FNTp_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] ZLE0FNTp_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:51:03.882 [yt-dlp] Error extracción: ERROR: [Instagram] Dcwa301hzZQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+java.lang.IllegalStateException: ERROR: [Instagram] Dcwa301hzZQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1151)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] Dcwa301hzZQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:51:15.127 [yt-dlp] Error de descarga 582685a3-f111-4a75-92cb-954057868db4: ERROR: [Instagram] Dcwa301hzZQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U: ERROR: [Instagram] Dcwa301hzZQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+java.lang.IllegalStateException: ERROR: [Instagram] Dcwa301hzZQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1151)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] Dcwa301hzZQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:51:15.135 [MediaDownloadWorker] Descarga 582685a3-f111-4a75-92cb-954057868db4 falló: ERROR: [Instagram] Dcwa301hzZQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-12-09 09:51:16.368 [yt-dlp] Error extracción: ERROR: [Instagram] Df0wg2VAPVQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+java.lang.IllegalStateException: ERROR: [Instagram] Df0wg2VAPVQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1151)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] Df0wg2VAPVQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:51:22.435 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] Dd98TqqBNpE: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:51:29.301 [yt-dlp] Error de descarga c865cf45-8388-4a04-b197-44c03bb72443: ERROR: [Instagram] Df0wg2VAPVQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U: ERROR: [Instagram] Df0wg2VAPVQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+java.lang.IllegalStateException: ERROR: [Instagram] Df0wg2VAPVQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1151)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] Df0wg2VAPVQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:51:29.323 [MediaDownloadWorker] Descarga c865cf45-8388-4a04-b197-44c03bb72443 falló: ERROR: [Instagram] Df0wg2VAPVQ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-12-09 09:51:30.760 [yt-dlp] Error extracción: ERROR: [generic] lb8LAcvO_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] lb8LAcvO_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:51:36.775 [yt-dlp] Error de descarga 20f7953e-0cb6-49a3-89b3-f04bcc10f82c: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] Dd98TqqBNpE: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:51:36.784 [MediaDownloadWorker] Descarga 20f7953e-0cb6-49a3-89b3-f04bcc10f82c falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:51:50.255 [yt-dlp] Error extracción: ERROR: [Instagram] CzonP7jOh7a: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+java.lang.IllegalStateException: ERROR: [Instagram] CzonP7jOh7a: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1151)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CzonP7jOh7a: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:52:01.257 [yt-dlp] Error de descarga b78fb7d8-724b-4068-bba6-e5d12461cfd9: ERROR: [Instagram] CzonP7jOh7a: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U: ERROR: [Instagram] CzonP7jOh7a: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+java.lang.IllegalStateException: ERROR: [Instagram] CzonP7jOh7a: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1151)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CzonP7jOh7a: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:52:01.264 [MediaDownloadWorker] Descarga b78fb7d8-724b-4068-bba6-e5d12461cfd9 falló: ERROR: [Instagram] CzonP7jOh7a: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-12-09 09:52:11.091 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] C1uZeNYO64I: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:52:12.481 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DXZfOXAAJUf: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:52:22.935 [yt-dlp] Error de descarga a588e41a-7513-4056-b444-5cbd9e298703: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] C1uZeNYO64I: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:52:22.948 [MediaDownloadWorker] Descarga a588e41a-7513-4056-b444-5cbd9e298703 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:52:24.659 [yt-dlp] Error de descarga 8854ef9b-299d-4466-a4db-07f568513c6d: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DXZfOXAAJUf: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:52:24.678 [MediaDownloadWorker] Descarga 8854ef9b-299d-4466-a4db-07f568513c6d falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:52:34.660 [yt-dlp] Error extracción: ERROR: [Instagram] DddVUFUAFyZ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+java.lang.IllegalStateException: ERROR: [Instagram] DddVUFUAFyZ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1151)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DddVUFUAFyZ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:52:37.238 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfN3Bosgvf3: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+ERROR: [Instagram] DfN3BsAAywE: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:52:47.572 [yt-dlp] Error de descarga 0d6ac268-6c87-4ef1-b6a6-21d9d441bca3: ERROR: [Instagram] DddVUFUAFyZ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U: ERROR: [Instagram] DddVUFUAFyZ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+java.lang.IllegalStateException: ERROR: [Instagram] DddVUFUAFyZ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1151)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DddVUFUAFyZ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:52:47.583 [MediaDownloadWorker] Descarga 0d6ac268-6c87-4ef1-b6a6-21d9d441bca3 falló: ERROR: [Instagram] DddVUFUAFyZ: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-12-09 09:52:48.969 [yt-dlp] Error de descarga a730dcbf-c006-4ee8-a5ef-eb8848301ba5: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfN3Bosgvf3: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+ERROR: [Instagram] DfN3BsAAywE: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:52:48.977 [MediaDownloadWorker] Descarga a730dcbf-c006-4ee8-a5ef-eb8848301ba5 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:53:03.547 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] Cy9b14WOZPs: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:53:04.216 [yt-dlp] Error extracción: ERROR: [generic] DXskwpNY_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] DXskwpNY_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:53:04.531 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CzKWAlbsQYW: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:53:20.700 [yt-dlp] Error de descarga 06f0ee6c-0c7f-428d-977b-9d74c936cc4a: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CzKWAlbsQYW: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:53:20.712 [MediaDownloadWorker] Descarga 06f0ee6c-0c7f-428d-977b-9d74c936cc4a falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:53:20.790 [yt-dlp] Error de descarga d60fc7c8-1abd-4c55-b3be-9bd08e890f59: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] Cy9b14WOZPs: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:53:20.797 [MediaDownloadWorker] Descarga d60fc7c8-1abd-4c55-b3be-9bd08e890f59 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:53:34.311 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfcdDgFBf2R: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:53:36.008 [yt-dlp] Error extracción: ERROR: [generic] BrCsXxgN_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] BrCsXxgN_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:53:46.321 [yt-dlp] Error de descarga cd686e66-3123-44c3-aba9-236f279a2b91: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfcdDgFBf2R: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:53:46.328 [MediaDownloadWorker] Descarga cd686e66-3123-44c3-aba9-236f279a2b91 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:54:01.755 [yt-dlp] Error extracción: ERROR: [generic] OmHZqm02_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] OmHZqm02_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:54:02.049 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] De3iHvShWBr: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:54:15.831 [yt-dlp] Error de descarga 5c6831a3-8036-4cf7-8e0f-f49770aa5468: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] De3iHvShWBr: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:54:15.843 [MediaDownloadWorker] Descarga 5c6831a3-8036-4cf7-8e0f-f49770aa5468 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:54:29.543 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CtoV6mwOoi4: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+ERROR: [Instagram] CtoV6mvu_8M: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:54:41.895 [yt-dlp] Error de descarga af907d77-a5c0-49c3-9e81-5b33231e98a9: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CtoV6mwOoi4: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+ERROR: [Instagram] CtoV6mvu_8M: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:54:41.905 [MediaDownloadWorker] Descarga af907d77-a5c0-49c3-9e81-5b33231e98a9 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:54:54.380 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] C0FIgOOO9Xj: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:55:07.776 [yt-dlp] Error de descarga 6e8fa15c-95ac-45f1-bcb3-5d124ab29b88: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] C0FIgOOO9Xj: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:55:07.783 [MediaDownloadWorker] Descarga 6e8fa15c-95ac-45f1-bcb3-5d124ab29b88 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:55:24.979 [yt-dlp] Error extracción: ERROR: [generic] 6rzOalm8_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] 6rzOalm8_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:55:33.908 [yt-dlp] Error extracción: ERROR: [generic] r5AhZCaA_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] r5AhZCaA_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:56:18.436 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] C0SRu7vOlc4: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:56:31.501 [yt-dlp] Error de descarga 29dc844e-f863-43a9-85ce-269a5c659a06: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] C0SRu7vOlc4: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:56:31.508 [MediaDownloadWorker] Descarga 29dc844e-f863-43a9-85ce-269a5c659a06 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:56:43.973 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DbjA1QGB9R8: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:56:55.994 [yt-dlp] Error de descarga 0dba6fd9-fa90-432d-8016-af01cc18b4c0: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DbjA1QGB9R8: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:56:56.005 [MediaDownloadWorker] Descarga 0dba6fd9-fa90-432d-8016-af01cc18b4c0 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:57:14.689 [yt-dlp] Error extracción: ERROR: [generic] F1sFdZIC_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] F1sFdZIC_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:57:35.308 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfLu_4HM-Ql: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+ERROR: [Instagram] DfLu_6zMa-z: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:57:48.688 [yt-dlp] Error de descarga 77e7b1f8-9133-4fc7-a223-f5871f1abfea: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfLu_4HM-Ql: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+ERROR: [Instagram] DfLu_6zMa-z: No video formats found!; please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:57:48.697 [MediaDownloadWorker] Descarga 77e7b1f8-9133-4fc7-a223-f5871f1abfea falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:58:07.240 [yt-dlp] Error extracción: ERROR: [generic] IVP7z5vn_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] IVP7z5vn_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:58:51.648 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CzjipJeOE2v: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:59:03.795 [yt-dlp] Error de descarga 42f67ea4-6d67-43ed-9840-98266577829b: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CzjipJeOE2v: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 09:59:03.804 [MediaDownloadWorker] Descarga 42f67ea4-6d67-43ed-9840-98266577829b falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 09:59:27.505 [yt-dlp] Error extracción: ERROR: [generic] 3EUhZxV0_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+java.lang.IllegalStateException: ERROR: [generic] 3EUhZxV0_720p: Unable to download webpage: HTTP Error 403: Forbidden (caused by <HTTPError 403: Forbidden>)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:59:51.800 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] C0qbUU3Mk6j: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 09:59:55.713 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DdgJPkIhEaW: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 10:00:04.714 [yt-dlp] Error de descarga 47e589f7-ed8e-446c-a36c-a8064389225d: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] C0qbUU3Mk6j: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 10:00:04.722 [MediaDownloadWorker] Descarga 47e589f7-ed8e-446c-a36c-a8064389225d falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 10:00:10.875 [yt-dlp] Error de descarga 0a87c08a-6e40-470a-a93d-0d4963a46523: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DdgJPkIhEaW: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 10:00:10.886 [MediaDownloadWorker] Descarga 0a87c08a-6e40-470a-a93d-0d4963a46523 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 10:00:15.827 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DbTi_YYhR2L: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 10:00:20.054 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] C1aO_U3OXn7: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 10:00:31.088 [yt-dlp] Error de descarga 99b9d341-5f96-479b-9b24-2e4c5329b1f5: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DbTi_YYhR2L: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 10:00:31.105 [MediaDownloadWorker] Descarga 99b9d341-5f96-479b-9b24-2e4c5329b1f5 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 10:00:35.064 [yt-dlp] Error de descarga e3d97c23-8467-488c-b05e-520988f0df12: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] C1aO_U3OXn7: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 10:00:35.072 [MediaDownloadWorker] Descarga e3d97c23-8467-488c-b05e-520988f0df12 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 10:00:45.411 [NewPipe/yt-dlp] Fallback playback falló para https://www.youtube.com/watch?v=MWsKqhwsDm8: No video stream found
+java.lang.IllegalStateException: No video stream found
+	at com.cdgapp.plexoh.data.engines.newpipe.NewPipeMediaEngine.resolveShortPlaybackViaYtDlp(NewPipeMediaEngine.kt:1111)
+	at com.cdgapp.plexoh.data.engines.newpipe.NewPipeMediaEngine.access$resolveShortPlaybackViaYtDlp(NewPipeMediaEngine.kt:154)
+	at com.cdgapp.plexoh.data.engines.newpipe.NewPipeMediaEngine$resolveShortPlaybackSources$2.invokeSuspend(NewPipeMediaEngine.kt:797)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+
+2026-12-09 10:00:45.693 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfI4_prAJD4: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 10:00:56.404 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfF2R3_BcN7: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 10:00:57.941 [yt-dlp] Error de descarga c4e656d8-dac3-43a4-b0ab-5775b3f0a9f3: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfI4_prAJD4: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 10:00:57.949 [MediaDownloadWorker] Descarga c4e656d8-dac3-43a4-b0ab-5775b3f0a9f3 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 10:01:09.758 [yt-dlp] Error de descarga edb7e4c1-858c-428b-a4b9-ad87570fe61c: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfF2R3_BcN7: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 10:01:09.765 [MediaDownloadWorker] Descarga edb7e4c1-858c-428b-a4b9-ad87570fe61c falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 10:01:12.418 [yt-dlp] Error extracción: ERROR: [Instagram] Ddx7E33Ajwj: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+java.lang.IllegalStateException: ERROR: [Instagram] Ddx7E33Ajwj: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1151)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] Ddx7E33Ajwj: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 10:01:23.208 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CyYyx7ps20P: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 10:01:27.248 [yt-dlp] Error de descarga 77d7a23f-47eb-41a0-b245-47655cf64313: ERROR: [Instagram] Ddx7E33Ajwj: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U: ERROR: [Instagram] Ddx7E33Ajwj: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+java.lang.IllegalStateException: ERROR: [Instagram] Ddx7E33Ajwj: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1151)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] Ddx7E33Ajwj: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 10:01:27.267 [MediaDownloadWorker] Descarga 77d7a23f-47eb-41a0-b245-47655cf64313 falló: ERROR: [Instagram] Ddx7E33Ajwj: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication. See    for how to manually pass cookies. Otherwise, if the post is accessible in browser without being logged-in, please report this issue on   , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+2026-12-09 10:01:37.665 [yt-dlp] Error de descarga fc70607f-8950-45bf-84a2-7028099b9705: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CyYyx7ps20P: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 10:01:37.674 [MediaDownloadWorker] Descarga fc70607f-8950-45bf-84a2-7028099b9705 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 10:01:40.888 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CVbgLC2slkV: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 10:01:51.245 [yt-dlp] Error extracción: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:170)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:99)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfiUl7WBBab: There is no video in this post
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:286)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-09 10:01:53.703 [yt-dlp] Error de descarga 600bdefc-d815-4d30-b784-6f0c86ab5e08: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] CVbgLC2slkV: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 10:01:53.711 [MediaDownloadWorker] Descarga 600bdefc-d815-4d30-b784-6f0c86ab5e08 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 10:02:04.105 [yt-dlp] Error de descarga 9908c7bf-6fb1-41f8-a21f-2e8a379a9794: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos): Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+java.lang.IllegalStateException: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos).
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1129)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:532)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.lang.IllegalStateException: ERROR: [Instagram] DfiUl7WBBab: There is no video in this post
+
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.executeDownloadRequest(YoutubeDLMediaEngine.kt:723)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.access$executeDownloadRequest(YoutubeDLMediaEngine.kt:51)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload(YoutubeDLMediaEngine.kt:439)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend$runDownload$default(YoutubeDLMediaEngine.kt:408)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$downloadMedia$1$job$1.invokeSuspend(YoutubeDLMediaEngine.kt:480)
+	... 8 more
+
+2026-12-09 10:02:04.112 [MediaDownloadWorker] Descarga 9908c7bf-6fb1-41f8-a21f-2e8a379a9794 falló: Esta publicación de Instagram no contiene video (solo imágenes o carrusel de fotos)
+2026-12-09 10:14:18.264 [YouTubeHub/Media3] Error de reproducción: Source error
+androidx.media3.exoplayer.ExoPlaybackException: Source error
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:737)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:709)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loop(Looper.java:237)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: androidx.media3.datasource.HttpDataSource$HttpDataSourceException: java.net.SocketTimeoutException: failed to connect to rr1---sn-ja5gv5g-jvgz.googlevideo.com/186.182.32.148 (port 443) from /192.168.100.129 (port 59470) after 8000ms
+	at androidx.media3.datasource.DefaultHttpDataSource.open(DefaultHttpDataSource.java:370)
+	at androidx.media3.datasource.DefaultDataSource.open(DefaultDataSource.java:275)
+	at androidx.media3.datasource.TeeDataSource.open(TeeDataSource.java:54)
+	at androidx.media3.datasource.cache.CacheDataSource.openNextSource(CacheDataSource.java:802)
+	at androidx.media3.datasource.cache.CacheDataSource.open(CacheDataSource.java:615)
+	at androidx.media3.datasource.StatsDataSource.open(StatsDataSource.java:87)
+	at androidx.media3.exoplayer.source.ProgressiveMediaPeriod$ExtractingLoadable.load(ProgressiveMediaPeriod.java:1085)
+	at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:450)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+	at java.lang.Thread.run(Thread.java:919)
+Caused by: java.net.SocketTimeoutException: failed to connect to rr1---sn-ja5gv5g-jvgz.googlevideo.com/186.182.32.148 (port 443) from /192.168.100.129 (port 59470) after 8000ms
+	at libcore.io.IoBridge.connectErrno(IoBridge.java:191)
+	at libcore.io.IoBridge.connect(IoBridge.java:135)
+	at java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)
+	at java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)
+	at java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)
+	at java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)
+	at java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)
+	at java.net.Socket.connect(Socket.java:621)
+	at com.android.okhttp.internal.Platform.connectSocket(Platform.java:182)
+	at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:1407)
+	at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:1359)
+	at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:221)
+	at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:144)
+	at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:106)
+	at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:400)
+	at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:333)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:483)
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:135)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.connect(DelegatingHttpsURLConnection.java:90)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.connect(HttpsURLConnectionImpl.java:30)
+	at androidx.media3.datasource.DefaultHttpDataSource.makeConnection(DefaultHttpDataSource.java:644)
+	at androidx.media3.datasource.DefaultHttpDataSource.makeConnection(DefaultHttpDataSource.java:541)
+	at androidx.media3.datasource.DefaultHttpDataSource.open(DefaultHttpDataSource.java:364)
+	... 10 more
+

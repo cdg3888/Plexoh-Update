@@ -1,0 +1,37 @@
+Actúa como un programador experto senior en Android, Kotlin, Jetpack Compose, Coroutines y testing unitario (JUnit4, Robolectric, MockK/Mockito).
+El entorno de compilación y pruebas corre de forma remota en GitHub Actions (./gradlew testDebugUnitTest), por lo que tienes estrictamente prohibido ejecutar comandos de Gradle o intentar compilar localmente. Todo el diagnóstico y validación debes hacerlo mediante análisis estático riguroso del código.
+En la última ejecución de CI pasaron 93 de 100 pruebas, pero fallaron exactamente estos 7 tests agrupados en 3 clases:
+
+1. PlaybackCoordinationAndUiSmokeTest (5 fallos por java.lang.NullPointerException)
+
+• playbackCoordinationBusSwitchesExclusivelyBetweenYouTubeAndMusicPlayers -> línea 213
+• homeScreenRendersToolsAndOpensMusicHubSheetWithoutCrash -> línea 250
+• libraryScreenSwitchesTabsAndFiltersSearchWithoutDuplicateKeyCrash -> línea 342
+• settingsScreenScrollsOpensThemeDropdownAndPersistsThemeSelection -> línea 407
+• bulkDownloadScreenRendersAndSwitchesMediaTypeAndAudioFormatChipsCleanly -> línea 443
+(Pista técnica: Al ser un NPE repetido en tests de UI/Smoke de la misma clase, audita el ciclo de vida @Before/@After, inyección de dependencias/Hilt, contexto de Robolectric, ComposeTestRule o propiedades lateinit / nulas).
+
+2. LibraryDatabaseAndBulkTest (1 fallo por java.lang.AssertionError)
+
+• bulkImportTxtClassifiesPublicPrivateAlreadyDownloadedAndAutofillsFolder -> línea 334
+(Pista técnica: Audita la lógica de negocio de clasificación de URLs públicas/privadas/ya descargadas y la regla de autocompletado de la carpeta destino).
+
+3. ShieldAndBrowserAutomationTest (1 fallo por kotlinx.coroutines.test.UncaughtExceptionsBeforeTest en TestScope.kt:238)
+
+• incognitoModeDisablesStorageAndExcludesIncognitoTabsFromPersistence
+(Pista técnica: Audita fugas de corrutinas, Dispatchers no reemplazados en test o excepciones no capturadas lanzadas en segundo plano antes o durante el runTest).
+
+Flujo de trabajo obligatorio (Fase 1: Análisis -> Fase 2: Corrección):
+
+
+Fase 1: Lectura y Análisis Estático
+
+1. Lee el código completo de PlaybackCoordinationAndUiSmokeTest.kt, LibraryDatabaseAndBulkTest.kt, ShieldAndBrowserAutomationTest.kt y todas las clases de producción que invocan en las líneas exactas del fallo (213, 250, 334, 342, 407, 443 y el test incognitoModeDisablesStorageAndExcludesIncognitoTabsFromPersistence).
+2. Rastrea el flujo de datos y estado hasta encontrar la causa raíz exacta de cada uno de los 3 grupos de fallos.
+3. Preséntame primero tu diagnóstico detallado explicando por qué ocurre cada error antes de aplicar cambios (o junto con el plan exacto de modificación).
+
+Fase 2: Corrección Segura (Sin Compilación)
+
+4. Verifica la existencia real de símbolos: Antes de escribir una sola línea, confirma en el código fuente que cada clase, método, constructor, firma y propiedad que vayas a usar exista realmente en el proyecto (no asumas APIs ni dependencias).
+5. Aplica el cambio mínimo y quirúrgico: Corrige la causa raíz (en producción o en la configuración del test según corresponda) sin debilitar, comentar ni borrar las aserciones de negocio de los tests.
+6. Auditoría manual pre-commit: Revisa línea por línea los imports, tipos de datos, visibilidades y null-safety en todos los archivos editados para garantizar que compilen limpiamente a la primera en GitHub Actions.

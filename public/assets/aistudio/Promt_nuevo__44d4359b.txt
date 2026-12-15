@@ -1,0 +1,40 @@
+Actúa como un Ingeniero QA Senior y Arquitecto Android especializado en Kotlin, Jetpack Compose, Robolectric, Hilt, Room y CI/CD con GitHub Actions.
+
+Tu objetivo es construir una **suite integral de pruebas automatizadas ("robot inspector")** en `app/src/test/java/com/cdgapp/plexoh/` para el proyecto **Plexoh-V17**, aprovechando la configuración existente de `./gradlew testDebugUnitTest` y Robolectric para detectar crashes, regresiones y fallos lógicos automáticamente antes de compilar la APK.
+
+### Reglas estrictas:
+1. **No rompas ni borres** los tests unitarios existentes (`YtDlpDownloadPolicyTest`, `RealStreamSnifferEngineTest`, `SocialUrlNormalizerTest`, `RobolectricCoreTest`, etc.); amplíalos o crea nuevas clases bien organizadas.
+2. **Sin dependencias de red externa:** Usa HTML simulado, respuestas mock de OkHttp (`MockWebServer` o fakes), Room `inMemoryDatabaseBuilder` y corrutinas de prueba (`kotlinx-coroutines-test`) para que los tests corran en segundos, de forma determinista y 100% offline en GitHub Actions.
+3. **Verifica dependencias en `gradle/libs.versions.toml` y `app/build.gradle.kts`:** Si falta alguna librería de testing (como `androidx.compose.ui:ui-test-junit4`, `org.jetbrains.kotlinx:kotlinx-coroutines-test` o `com.squareup.okhttp3:mockwebserver`), agrégala limpiamente.
+
+### Suite de Pruebas Automáticas a Implementar:
+
+#### 1. `ShieldAndBrowserAutomationTest.kt` (Navegador, AdBlock, Pop-ups y Redirecciones)
+Usando Robolectric `WebView` + HTML local de prueba (`loadDataWithBaseURL`), valida:
+- **Bloqueo de anuncios y GIFs:** Verifica que `shouldInterceptRequest` bloquea dominios publicitarios, scripts de rastreo y rutas `/ads/`, `/banners/`, `*.gif` promocionales, incrementando el contador de Shield, mientras permite recursos legítimos.
+- **Modularidad de interruptores:** Comprueba que al activar o desactivar cada módulo individual de Shield en `PlexohPreferences` (anuncios visuales/GIFs, cosmético CSS, pop-ups/redirecciones, rastreadores, lista blanca por sitio), el motor responde exactamente a ese estado.
+- **Filtrado cosmético CSS:** Inyecta un HTML con contenedores publicitarios (`ins.adsbygoogle`, `div[id*="ad-"]`, `div[class*="banner"]`) y verifica mediante `evaluateJavascript` que quedan ocultos (`display == "none"`) sin ocultar el contenido real.
+- **Bloqueo de Pop-ups y Redirecciones maliciosas:** Simula `window.open(...)` y redirecciones automáticas sin gesto de usuario (`hasGesture = false`) y confirma que `WebChromeClient.onCreateWindow` y `shouldOverrideUrlLoading` los bloquean sin abrir pestañas no deseadas.
+- **Modo Incógnito:** Verifica que al cerrar una pestaña incógnito se limpian cookies y estado sin afectar las sesiones normales.
+
+#### 2. `MediaSnifferAndExtractorsTest.kt` (Sniffer, Normalización y Errores)
+- **Detección pasiva DOM y Manifiestos:** Prueba `RealStreamSnifferEngine` con HTML simulado (`<video>`, `og:video`, `<img>` HD) y manifiestos `.m3u8`, asegurando que detecta videos e imágenes HD y descarta pistas `.m3u8` de solo audio o íconos pequeños.
+- **Deduplicación canónica:** Verifica que distintas variantes de enlaces de YouTube, Instagram, TikTok y Facebook generen la misma `canonicalMediaKey` y eviten descargas duplicadas.
+- **Manejo de errores accionables:** Simula respuestas `empty media response` de Instagram y `HTTP 403` y confirma que se emite `AUTH_REQUIRED:` o se activan las cabeceras reforzadas.
+
+#### 3. `LibraryDatabaseAndBulkTest.kt` (Room, Filtros, Descarga Masiva y Respaldos)
+Usando Room en memoria (`inMemoryDatabaseBuilder`):
+- **Filtros de Biblioteca:** Inserta elementos de Video, Música (FLAC/MP3), Imágenes y descargas activas; verifica que cada pestaña (`Videos`, `Música`, `Imágenes`, `Descargando`) filtra exactamente lo que corresponde.
+- **Descarga Masiva (Bulk):** Simula importar una lista mixta con enlaces públicos, enlaces privados/login y enlaces ya existentes en Biblioteca; verifica la clasificación automática (`PUBLIC_READY`, `PRIVATE_AUTH_REQUIRED`, `ALREADY_IN_LIBRARY`) y el autocompletado del nombre de carpeta.
+- **Backup & Restore JSON:** Exporta preferencias y registros de Room a JSON, limpia la base de datos e importa el respaldo verificando integridad total.
+
+#### 4. `PlaybackCoordinationAndUiSmokeTest.kt` (Audio Exclusivo y Pantallas Compose)
+- **Conmutación exclusiva de reproductores:** Verifica que `PlaybackCoordinationBus` detiene automáticamente `YouTubeHubPlaybackManager` cuando inicia `MusicPlaybackController` y viceversa.
+- **Smoke Tests de UI en Compose (`createComposeRule`):** Monta las pantallas principales (`HomeScreen`, `LibraryScreen`, `SettingsScreen`, `BulkDownloadScreen`) con estados simulados, ejecuta clics en pestañas, buscadores y menús desplegables, y verifica que se renderizan sin lanzar excepciones (`IllegalArgumentException` de claves duplicadas, `IllegalStateException`, etc.).
+
+#### 5. Integración en GitHub Actions (`.github/workflows/`)
+- Revisa los workflows actuales en `.github/workflows/` y asegúrate de que `./gradlew testDebugUnitTest --continue` se ejecute de forma obligatoria antes de cualquier build de APK Debug o Release, publicando el reporte de resultados de tests si alguno falla.
+
+### Entrega:
+1. Lista los archivos de test creados y qué fallos potenciales cubre cada uno.
+2. Entrega el código completo y listo para compilar de cada archivo de prueba y los ajustes necesarios en Gradle / GitHub Actions.

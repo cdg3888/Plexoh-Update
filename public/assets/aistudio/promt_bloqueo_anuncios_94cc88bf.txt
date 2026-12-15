@@ -1,0 +1,58 @@
+
+Actúa como un ingeniero senior especializado en desarrollo de navegadores basados en Chromium/WebView, bloqueo de anuncios a nivel de red/DOM y privacidad web.
+Estoy desarrollando un navegador para Android y actualmente tengo un módulo llamado "Escudo y Motores" con las siguientes reglas de bloqueo:
+Bloquear Anuncios (Filtra hosts publicitarios y rastreadores dinámicos)
+Bloquear Popups Emergentes (Impide ventanas emergentes sin interacción real)
+Bloquear Pestañas en Segundo Plano (Evita aperturas ocultas o tab-unders)
+Bloquear Redirecciones por Clic (Detiene desvíos forzados y esquemas externos)
+Bloquear Anuncios al Reproducir Video (Bloquea anuncios pre-roll, overlays sobre reproductores y popups al dar Play)
+Blindaje Estricto de Red (Bloquea fetch/XHR externos, clics sintéticos en descargas y popups same-origin)
+Bloquear Rastreadores (Detiene analíticas, telemetría, píxeles y llamadas sendBeacon)
+Bloquear Cookies de Terceros y Anti-Huella Digital
+El problema actual:
+Cuando estos motores están activos, el bloqueo es demasiado agresivo y rompe el funcionamiento normal de sitios de video y streaming: oculta miniaturas de videos (thumbnails), elimina los botones de reproducción (Play) por falsos positivos en los overlays, y dispara fácilmente los detectores de Anti-AdBlock en varias páginas. Si el usuario apaga el bloqueo general, la web funciona pero regresan los anuncios invasivos.
+Tu tarea:
+Diagnóstico técnico: Analiza por qué esta arquitectura actual causa falsos positivos en reproductores de video y miniaturas (ej. bloqueo indiscriminado de fetch/XHR, reglas cosméticas CSS muy amplias o intercepción de peticiones de medios).
+Propuesta de nueva arquitectura modular: Diseña una estructura mejorada y equilibrada para el menú "Escudo y Motores" que permita bloquear banners, scripts publicitarios y rastreadores sin romper elementos multimedia ni disparar detectores Anti-AdBlock.
+Implementación de nuevas funciones: Indica cómo integrar técnicamente (con ejemplos de lógica, intercepción de requests en Android/Chromium, inyección de scripts o soporte para DNS-over-HTTPS como https://adguard-dns.com) las siguientes mejoras:
+Filtrado basado en listas estándar (tipo EasyList / uBlock) separado por capas (bloqueo a nivel de red vs. filtrado cosmético seguro).
+Inyección de Scriptlets Anti-AdBlock (para neutralizar scripts que detectan el bloqueo sin romper la página).
+Protección inteligente de reproductores (Whitelist heurística) para no ocultar elementos que contengan etiquetas <video>, <iframe> de reproductores conocidos o atributos de miniaturas.
+Opción nativa de DNS Privado / DoH (DNS-over-HTTPS) dentro del navegador como alternativa ligera de bloqueo a nivel de dominio.
+Entrégame la respuesta organizada con: análisis de fallos, propuesta de nuevos interruptores para la interfaz (UI) y ejemplos de código o pseudocódigo para la lógica de intercepción.
+Si quieres que ajuste el prompt antes de usarlo, dime:
+El lenguaje o framework en el que está programado tu navegador (Kotlin, Java, React Native, Flutter, C++ nativo de Chromium, etc.)
+Si usas Android WebView, GeckoView o un fork compilado de Chromium
+Puedo adaptar el prompt para que la IA te entregue código exacto compatible con tu proyecto.
+
+
+
+
+Aquí tienes el prompt actualizado y optimizado para que la IA analice tu proyecto en Android / Kotlin (usando WebView o un motor basado en Chromium) y te entregue soluciones técnicas y código listo para integrar:
+Prompt para copiar:
+Actúa como un arquitecto de software senior especializado en desarrollo Android con Kotlin, motores basados en Chromium / Android WebView, bloqueo de anuncios a nivel de red/DOM y evasión de Anti-AdBlock.
+Estoy desarrollando un navegador en Android usando Kotlin (basado en WebView / Chromium) y necesito que analices y refactorices mi módulo actual de privacidad y bloqueo llamado "Escudo y Motores".
+Contexto de la arquitectura actual (interruptores actuales en UI):
+Bloquear Anuncios: Filtra hosts publicitarios y rastreadores dinámicos.
+Bloquear Popups Emergentes: Impide ventanas emergentes sin interacción real.
+Bloquear Pestañas en Segundo Plano: Evita aperturas ocultas o tab-unders.
+Bloquear Redirecciones por Clic: Detiene desvíos forzados y esquemas externos.
+Bloquear Anuncios al Reproducir Video: Bloquea anuncios pre-roll, overlays sobre reproductores y popups al dar Play.
+Blindaje Estricto de Red: Bloquea fetch/XHR externos, clics sintéticos en descargas y popups same-origin.
+Bloquear Rastreadores: Detiene analíticas, telemetría, píxeles y llamadas sendBeacon.
+Bloquear Cookies de Terceros y Anti-Huella Digital / WebRTC.
+El problema crítico:
+El motor de bloqueo actual es demasiado agresivo y genera falsos positivos graves en páginas de streaming, películas y videos:
+Oculta las miniaturas de los videos (thumbnails) y rompe la carga de imágenes externas.
+Elimina los botones de reproducción (Play) o controles del reproductor al confundirlos con overlays publicitarios.
+Dispara constantemente los muros de detección Anti-AdBlock en diversas páginas.
+Si el usuario desactiva el bloqueo general, los videos cargan bien pero regresan los anuncios invasivos y banners.
+Tu tarea (dividida en 4 entregas concretas):
+Auditoría de fallos técnicos: Explica por qué el enfoque actual en Android/Chromium rompe las miniaturas y reproductores (ej. intercepción errónea en shouldInterceptRequest, bloqueo indiscriminado de fetch/XHR de CDNs multimedia, o inyección de reglas CSS display: none demasiado genéricas).
+Rediseño del módulo "Escudo y Motores": Propón una nueva estructura de interruptores y niveles de protección (ej. Modo Equilibrado vs Modo Estricto) que bloquee banners y scripts publicitarios sin afectar contenedores multimedia ni botones de reproducción.
+Nuevas técnicas de bloqueo a implementar en Kotlin: Dame ejemplos de código en Kotlin y JavaScript inyectado para integrar:
+Motor basado en listas estándar (EasyList / uBlock) con diferenciación entre bloqueo de red (dominios de anuncios) y filtrado cosmético seguro (excluyendo nodos padre de etiquetas <video>, <iframe> o atributos poster/thumbnail).
+Neutralización de Anti-AdBlock (Scriptlets / Defusers): Inyección temprana de JS (onPageStarted o DocumentStartJavaScript) para engañar a los detectores comunes sin desactivar el bloqueo.
+Bloqueo selectivo de scripts y banners: Cómo bloquear scripts de terceros conocidos sin cortar las peticiones fetch/XHR legítimas de streaming (.m3u8, .mpd, .mp4, CDNs de imágenes).
+Integración de DNS-over-HTTPS (DoH) interno en Android/Kotlin: Explica cómo puedo integrar una opción nativa dentro del navegador para enrutar las consultas DNS a través de https://adguard-dns.com (o librerías compatibles en Kotlin/OkHttp) como una capa de bloqueo ligera que no rompe el DOM de las páginas.
+Si necesitas revisar mi código actual de WebViewClient, shouldInterceptRequest o los scripts que inyecto para darme el código exacto corregido, pídemelo antes o dime qué clases debo compartirte.

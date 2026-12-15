@@ -1,0 +1,40 @@
+Actúa como un desarrollador experto en Android (Kotlin/Java), WebView, yt-dlp (youtubedl-android) y gestión de descargas multihilo.
+
+### INSTRUCCIONES ESTRICTAS DE TRABAJO (LEE ANTES DE RESPONDER):
+1. **FASE 1 - ANÁLISIS PREVIO:** Antes de escribir código, analiza cuidadosamente la estructura de mis archivos actuales y revisa qué lógica, variables, preferencias (`SharedPreferences`), motores (`yt-dlp`, `FFmpeg`, `Aria2c`) y botones ya existen en mi proyecto (incluyendo si quedaron ocultos con `visibility="gone"` o comentados). No asumas ni inventes nombres de claves o clases que ya estén creados.
+2. **FASE 2 - PLAN DE CAMBIOS:** Explícame en una lista clara y resumida exactamente qué archivos vas a tocar y qué cambios específicos harás en cada uno, respetando lo que ya funciona en mi app.
+3. **FASE 3 - CÓDIGO SIN COMPILAR:** Entrega únicamente los bloques de código modificados o el archivo completo listo para copiar y pegar, **sin intentar compilar ni ejecutar nada**, manteniendo intacto mi diseño visual y las funciones existentes.
+
+---
+
+### LOS 3 PROBLEMAS QUE DEBES ANALIZAR Y CORREGIR EN MI CÓDIGO:
+
+#### 1. Navegador Web: Restaurar botones de "Bloqueo Preroll" y "Pantalla Completa (Full Screen)" + Error JSON
+- **Situación actual:** 
+  - En la barra superior de navegación (justo entre el contador de pestañas y el ícono de marcadores/favoritos) antes había **dos botones** que ahora desaparecieron:
+    1. **Botón de Video/Play (`▶`):** Activaba o desactivaba el bloqueo de anuncios de video (*preroll*) por página.
+    2. **Botón de Pantalla Completa (`[ ]`):** Ponía el navegador en modo *full screen* (ocultando barras).
+  - Además, la función nueva de bloqueo *preroll* intercepta peticiones de red (`fetch`/`XHR` o `shouldInterceptRequest`) de forma global, lo que rompe descargas en sitios como `deemixweb.com` provocando el error: `Unexpected token '<', "<!DOCTYPE "... is not valid JSON`.
+- **Lo que necesito:**
+  - Revisa en el XML y en la Activity/Fragment del navegador si esos dos botones (`Preroll` y `Full Screen`) siguen declarados o si fueron eliminados, y restáuralos exactamente entre el contador de pestañas y el botón de marcadores.
+  - Reconecta la lógica del botón **Full Screen** para alternar el modo pantalla completa del navegador (y mostrar un botón flotante o gesto para salir si ya existía esa lógica).
+  - Para el botón **Bloqueo Preroll**, guarda una lista blanca independiente por dominio en `SharedPreferences` (ej. `preroll_disabled_hosts`) para guardar los sitios donde se desactive. Cambia su color/estado visual según si está activo o inactivo en el dominio actual (`host`) y recarga la página (`webView.reload()`) al tocarlo.
+  - Condiciona el bloqueo *preroll* (JS inyectado y/o `shouldInterceptRequest`) para que NO actúe en dominios excluidos y no devuelva HTML en peticiones `XHR`/`Fetch` que esperan JSON.
+
+#### 2. YouTube Hub: Botones blancos inactivos, calidades con 1 toque y velocidad de carga
+- **Situación actual:**
+  - En la lista de "Videos relacionados", los botones circulares blancos de descarga no responden al tocarlos.
+  - Los botones naranjas de descarga tardan mucho en iniciar y solo muestran el menú de calidades al mantener presionado (`LongClick`), no con un toque normal (`Click`).
+- **Lo que necesito:**
+  - Revisa cómo están configurados los listeners en el `RecyclerView.Adapter` de videos relacionados y conecta los botones blancos a la misma función de descarga.
+  - Cambia el comportamiento para que un toque normal (`setOnClickListener`) abra inmediatamente un selector de calidades (1080p, 720p, audio, etc.) mostrando un estado de carga visual inmediato mientras se obtienen los formatos.
+  - Revisa cómo extraes la información con `yt-dlp`: optimiza la consulta (`--dump-single-json --no-playlist --no-warnings --skip-download`) y, si el video ya está cargado en el reproductor con sus calidades extraídas, reutiliza esa lista en memoria para que el menú abra al instante.
+
+#### 3. Biblioteca y Motor Turbo: Aplicar los 8 hilos seleccionados en descargas
+- **Situación actual:** En "Ajustes y Librerías" están seleccionados "8 hilos", pero en la cola de descargas de "Biblioteca" las descargas de YouTube aparecen con "1 hilo" y bajan lento.
+- **Lo que necesito:**
+  - Revisa qué clave de `SharedPreferences` usa la pantalla "Ajustes y Librerías" para guardar los hilos (4, 6 u 8) y verifica si `Aria2c` está inicializado en la app.
+  - Conecta esa misma preferencia en el servicio/worker de descargas para pasar `-N` al `YoutubeDLRequest` (fragmentos concurrentes DASH/HLS) y configurar `aria2c` (`-x`, `-s`) si está disponible.
+  - Corrige el modelo/estado de la cola de descargas para que refleje y utilice los 8 hilos reales en lugar de `1`.
+
+---

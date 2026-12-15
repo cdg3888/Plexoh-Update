@@ -1,0 +1,31 @@
+<resources>
+    <style name="Theme.Plexoh" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/plexoh_surface</item>
+        <item name="colorPrimaryDark">@color/plexoh_background</item>
+        <item name="colorAccent">@color/plexoh_accent</item>
+        <item name="isLightTheme">false</item>
+        <item name="mediaRouteTheme">@style/Theme.Plexoh.MediaRouteOpaque</item>
+        <item name="android:colorBackground">@color/plexoh_background</item>
+        <item name="android:windowBackground">@color/plexoh_background</item>
+        <item name="android:statusBarColor">@color/plexoh_background</item>
+        <item name="android:navigationBarColor">@color/plexoh_background</item>
+    </style>
+
+    <style name="Theme.Plexoh.Translucent" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="Theme.Plexoh.MediaRouteOpaque" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">@color/plexoh_surface</item>
+        <item name="colorPrimaryDark">@color/plexoh_background</item>
+        <item name="colorAccent">@color/plexoh_accent</item>
+        <item name="isLightTheme">false</item>
+        <item name="android:colorBackground">@color/plexoh_background</item>
+        <item name="android:windowBackground">@color/plexoh_surface</item>
+    </style>
+</resources>

@@ -1,0 +1,70 @@
+name: Merge verified Gradle updates
+
+on:
+  workflow_run:
+    workflows: [ "Android CI" ]
+    types: [ completed ]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Merge passing Dependabot Gradle patch/minor updates
+        env:
+          GH_TOKEN: ${{ secrets.DEPENDABOT_AUTOMERGE_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          test -n "$GH_TOKEN" || { echo "::error::Missing DEPENDABOT_AUTOMERGE_TOKEN secret"; exit 1; }
+          prs="$(gh api "repos/${REPOSITORY}/commits/${HEAD_SHA}/pulls" \
+            --jq '.[] | select(.user.login == "dependabot[bot]" and .state == "open") | .number')"
+          if [ -z "$prs" ]; then
+            echo "No open Dependabot pull request found for this successful CI run."
+            exit 0
+          fi
+
+          while IFS= read -r pr; do
+            [ -n "$pr" ] || continue
+            head_ref="$(gh pr view "$pr" --repo "$REPOSITORY" --json headRefName --jq .headRefName)"
+            case "$head_ref" in
+              dependabot/gradle/*) ;;
+              *) echo "Skipping PR #$pr: it is not a Gradle update."; continue ;;
+            esac
+
+            title="$(gh pr view "$pr" --repo "$REPOSITORY" --json title --jq .title)"
+            update_type="$(UPDATE_TITLE="$title" python3 -c '
+          import os
+          import re
+
+          title = os.environ["UPDATE_TITLE"]
+          match = re.search(
+              r"\bfrom\s+v?(\d+)\.(\d+)\.(\d+)(?:[-+][\w.-]+)?\s+to\s+v?(\d+)\.(\d+)\.(\d+)(?:[-+][\w.-]+)?",
+              title,
+              re.IGNORECASE,
+          )
+          if not match:
+              print("manual")
+              raise SystemExit(0)
+          old = tuple(map(int, match.groups()[:3]))
+          new = tuple(map(int, match.groups()[3:]))
+          print("major" if new[0] != old[0] else "minor" if new[1] != old[1] else "patch")
+          ')"
+            case "$update_type" in
+              patch|minor)
+                gh pr merge "$pr" --repo "$REPOSITORY" --squash --delete-branch
+                ;;
+              *)
+                echo "Leaving PR #$pr for review (update type: $update_type)."
+                ;;
+            esac
+          done <<EOF
+          $prs
+          EOF

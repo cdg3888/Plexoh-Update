@@ -1,0 +1,87 @@
+# PROMPT DE REFACTORIZACIÓN Y CORRECCIÓN - PLEXOH / YOUTUBE HUB (ANDROID STUDIO / KOTLIN / JETPACK COMPOSE)
+
+Actúa como un desarrollador Senior de Android (Kotlin + Jetpack Compose + Media3 + LibVLC) y experto en UI/UX. Necesito corregir exclusivamente los errores visuales, de contraste, de superposición, los fallos técnicos detectados en mis logs y el enrutamiento de reproducción/audio en mi proyecto **Plexoh (módulos YouTube Hub, Shorts, Music Hub y Biblioteca)**.
+
+---
+
+## REGLAS ESTRICTAS DE ALCANCE (¡CANDADO DE SEGURIDAD!)
+1. **NO toques el proyecto completo:** Modifica **únicamente** los componentes UI afectados (Jetpack Compose / temas), la selección de pista de audio en descarga, los *bugs* puntuales de reproducción de los logs y el enrutamiento de apertura desde Biblioteca.
+2. **Prohibido refactorizar lógica funcional existente:** No modifiques dependencias (`build.gradle`), ni la descarga de video (ya descarga en HD 1080p perfecto), ni el motor de Instagram/Sniffer, ni la base de datos.
+3. **Cambios mínimos y quirúrgicos:** Conserva los nombres de clases, rutas de navegación y flujos que ya funcionan.
+
+---
+
+## FASE 0: Análisis previo obligatorio (Antes de escribir código)
+Antes de modificar ningún archivo, **analiza la estructura actual de mi proyecto** enfocándote únicamente en:
+1. **Pantallas UI en Jetpack Compose:** Cómo están construidas la vista de **YouTube Hub (Feed/Inicio)**, el **Reproductor de Video**, la pantalla de **Shorts**, **Plexoh Music Hub** y la pantalla **Biblioteca** (pestañas `Ver Después`, `Playlist (YouTube Hub)` y `Música Plexoh`).
+2. **Temas y Colores:** Revisa `Theme.kt` / `Color.kt` para identificar por qué algunas tarjetas o botones en YouTube Hub están heredando fondos blancos de Material3.
+3. **Motores de Extracción y Reproducción:** Revisa `NewPipeMediaEngine.kt`, `YoutubeDLMediaEngine.kt` y la lógica de apertura de reproductores para ubicar:
+   * Dónde se selecciona la pista de audio antes de descargar.
+   * Dónde se genera la clave `"en_false"` del `LazyColumn`/`LazyRow`.
+   * Cómo reciben parámetros de reproducción **YouTube Hub**, **Plexoh Music Hub**, **Media3** y **LibVLC**.
+
+*Preséntame un breve resumen de los archivos exactos que vas a tocar y espera mi confirmación antes de aplicar los cambios.*
+
+---
+
+## FASE 1: Corrección de errores críticos de UI y contraste (YouTube Hub)
+* **Unificar el Modo Oscuro (Dark Mode):** Elimina todos los fondos blancos heredados que rompen la estética oscura y hacen invisible el texto blanco.
+  * En el **Feed Principal de YouTube Hub**, cambia el fondo de las tarjetas de videos y del carrusel *"Continuar viendo"* a gris oscuro (`#181818` o `#212121`) con texto en blanco puro (`#FFFFFF`) para los títulos y gris claro (`#AAAAAA`) para los metadatos.
+  * En la **pantalla de reproducción**, corrige el botón de suscribirse (actualmente blanco con texto blanco) asignándole fondo gris oscuro con borde sutil o fondo blanco con **texto negro**, asegurando alto contraste.
+* **Eliminar botón duplicado en Inicio:** En la parte superior de **YouTube Hub** (debajo del buscador y los filtros `Videos` / `Shorts`), elimina el chip duplicado de **`YouTube Shorts`** (actualmente aparecen dos botones idénticos uno al lado del otro).
+* **Corregir superposición al hacer scroll (Inicio):** Haz que la barra superior (`TopAppBar` / buscador y filtros) tenga un fondo sólido (`#0F0F0F`) y quede fija arriba (`stickyHeader` o `Scaffold` `topBar`), evitando que las tarjetas y miniaturas pasen por encima al desplazarse.
+* **Controlar el indicador de carga (`CircularProgressIndicator`):** Oculta el círculo de carga azul en cuanto `ExoPlayer` / Media3 cambie su estado a `Player.STATE_READY` (reproduciendo o pausado) para que no quede girando encima del video pausado.
+* **Ajustar el Mini-Reproductor inferior:** Alinea correctamente los elementos dentro de la barra flotante inferior, añade un botón claro de *Play/Pause* y *Cerrar (X)*, y aplica `navigationBarsPadding()` para que no choque con la barra de navegación de Android.
+* **Unificar el idioma en UI:** Asegura que todos los textos visibles estén en español (ej. *"hace 4 años"* en lugar de *"4 years ago"*).
+
+---
+
+## FASE 2: Rediseño visual basado en la referencia (Menú Lateral y Shorts)
+* **Implementar Menú Lateral (`ModalNavigationDrawer` en Compose):**
+  * Sustituye las pestañas superiores/flotantes redundantes por un botón de menú hamburguesa (`☰`) en la esquina superior izquierda, conectándolo a las vistas/destinos existentes.
+  * Al abrirlo, despliega un panel lateral oscuro (`#121212` con ligera transparencia) que incluya:
+    * Logo y título **"YouTube Hub"** arriba.
+    * Perfil de usuario con subtítulo *"Menú principal"*.
+    * Ítems de navegación con iconos minimalistas: **Videos**, **Shorts** (resaltado con píldora azul `#1A73E8` cuando esté activo), **Canales**, **Guardados** e **Historial**.
+    * Opción **Configuración** anclada en la parte inferior izquierda.
+* **Rediseño de la pantalla de Shorts:**
+  * Mantén el video a pantalla completa con un degradado oscuro (`Brush.verticalGradient`) en la parte inferior para garantizar la legibilidad de los textos sobre videos claros.
+  * **Columna derecha de controles:** Botones circulares translúcidos (`Color.White.copy(alpha = 0.15f)`) bien espaciados verticalmente para *Opciones, PiP, Sonido, CC, Guardar* y el botón de descarga rápida (**Turbo** con icono azul y texto blanco legible debajo, evitando el texto azul oscuro ilegible).
+  * **Zona inferior izquierda:** Muestra claramente el avatar del canal, el `@usuario` junto al botón **"Seguido / Seguir"**, la descripción con hashtags en blanco, y debajo una fila limpia de píldoras oscuras translúcidas para la calidad (`720p`/`1080p`), pista de audio (`Audio: Original`) y el interruptor `Auto-sig.`.
+  * **Barra de progreso (`Slider`):** Ubícala en el borde inferior con el contador de tiempo (`00:09 / 00:31`) alineado a la derecha sobre ella, sin que se solape con los botones ni con la barra de navegación del sistema.
+
+---
+
+## FASE 3: Regla inteligente de selección de audio al descargar (Prioridad Español)
+En la lógica de descarga (**botón Turbo / Descargar**), **NO toques absolutamente nada de la extracción ni descarga del stream de video (ya descarga en HD 1080p)**. Únicamente corrige la selección de la pista de **audio** que se descarga y une (*muxing*) con ese video, aplicando estrictamente esta jerarquía de prioridad en Kotlin (de mayor a menor):
+
+1. **Prioridad 1 — Audio Original en Español:** Verifica si la pista marcada como **`original` / `default`** tiene código de idioma español (`es`, `es-419`, `es-ES`, `es-MX`, etc.). Si el video es originalmente en español, **selecciona obligatoriamente esa pista original** (ignora doblajes al inglés u otros idiomas).
+2. **Prioridad 2 — Doblaje al Español (para videos extranjeros):** Si el audio original está en otro idioma (inglés, hindi, portugués, etc.), busca entre los streams de audio disponibles una pista doblada en español (`es`, `es-419`, `es-ES`, o que en su nombre/etiqueta contenga *"Español"* / *"Spanish"*). Si existe, **selecciona esa pista doblada al español**.
+3. **Prioridad 3 — Audio Original (Fallback):** Si el video es en otro idioma y **no** tiene ninguna pista de doblaje al español disponible, descarga la pista marcada como **`original` / `default`**.
+
+**Reglas técnicas:**
+* Aplica este filtro de idioma/pista **antes** de ordenar por calidad (`bitrate` / `averageBitrate`).
+* Si el usuario eligió manualmente un idioma en el selector `Audio: Original` de la UI antes de tocar "Descargar", respeta su selección manual por encima de esta regla automática.
+
+---
+
+## FASE 4: Corrección de errores técnicos detectados en los logs
+1. **Corregir Crash fatal en Jetpack Compose (`IllegalArgumentException`):**
+   * En los selectores de pistas de audio/subtítulos (donde ocurre `Key "en_false" was already used`), cambia el parámetro `key` de `itemsIndexed` para que sea 100% único (ej. `key = { index, track -> "${track.id}_${track.languageCode}_$index" }`).
+2. **Evitar fallo de decodificador VP9 en Exynos (`OMX.Exynos.vp9.dec`):**
+   * En `NewPipeMediaEngine.kt` (al resolver fuentes de reproducción para Media3/Shorts), prioriza streams de video en códec **H.264 (`avc1` / `mp4`)** sobre **VP9 (`vp9` / `webm`)** para evitar el `MediaCodecVideoRenderer error` en dispositivos Exynos.
+3. **Corregir `Requested format is not available` al enriquecer pistas (`NewPipeMediaEngine.kt`):**
+   * En `resolveShortPlaybackViaYtDlp`, al consultar los formatos disponibles con `yt-dlp`, asegúrate de usar `--dump-single-json --skip-download` sin forzar un selector `-f` restrictivo que haga fallar la extracción cuando un Short no tenga ese formato específico.
+
+---
+
+## FASE 5: Enrutamiento inteligente de Reproductores y Playlists (Biblioteca)
+Revisa cómo se abren los ítems desde la pantalla **Biblioteca** y aplica estrictamente este enrutamiento:
+1. **Archivos locales descargados en disco (`file://` / `content://` existente):**
+   * Ábrelos exclusivamente con el reproductor interno basado en **LibVLC** (aprovechando su decodificación multi-códec por software).
+2. **Enlaces directos de streaming / Sniffer (`.m3u8` HLS, `.mpd` DASH, videos web directos):**
+   * Ábrelos directamente con **Media3 (ExoPlayer)** conservando sus cabeceras HTTP (`User-Agent`, `Referer`, `Cookie`).
+3. **Listas y guardados de YouTube (`Ver Después` y `Playlist (YouTube Hub)`):**
+   * **NO los envíes a LibVLC.** Al tocar **"Ver"** en un ítem individual o **"Reproducir lista"** en estas pestañas, navega directamente a **YouTube Hub** pasándole el `videoId` / URL (o la cola completa de la playlist) para que use su propio flujo de extracción con `NewPipeMediaEngine` y reproducción en **Media3**.
+4. **Listas de música (`Música Plexoh`):**
+   * **NO las envíes a LibVLC.** Al tocar **"Ver / Escuchar"** o **"Reproducir lista"** en `Música Plexoh`, ábrelas directamente dentro de **Plexoh Music Hub** pasándole la canción o la lista de reproducción completa para que se reproduzca con su propio motor **Media3**.

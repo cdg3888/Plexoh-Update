@@ -1,0 +1,110 @@
+2026-12-11 13:01:44.473 [NewPipe] Nivel 1 (SignInConfirmNotBotException) falló para https://www.youtube.com/watch?v=M7gcum9M_DQ; pasando a Nivel 2: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.checkPlayabilityStatus(YoutubeStreamExtractor.java:895)
+	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.fetchVisionOsClient(YoutubeStreamExtractor.java:938)
+	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.onFetchPage(YoutubeStreamExtractor.java:834)
+	at org.schabi.newpipe.extractor.Extractor.fetchPage(Extractor.java:65)
+	at org.schabi.newpipe.extractor.stream.StreamInfo.getInfo(StreamInfo.java:95)
+	at org.schabi.newpipe.extractor.stream.StreamInfo.getInfo(StreamInfo.java:89)
+	at org.schabi.newpipe.extractor.stream.StreamInfo.getInfo(StreamInfo.java:83)
+	at com.cdgapp.plexoh.data.engines.newpipe.NewPipeMediaEngine.extractNewPipePlaybackSources(NewPipeMediaEngine.kt:1106)
+	at com.cdgapp.plexoh.data.engines.newpipe.NewPipeMediaEngine.access$extractNewPipePlaybackSources(NewPipeMediaEngine.kt:166)
+	at com.cdgapp.plexoh.data.engines.newpipe.NewPipeMediaEngine$resolveShortPlaybackSources$2.invokeSuspend(NewPipeMediaEngine.kt:1021)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+
+2026-12-11 13:02:08.010 [NewPipe/yt-dlp] No se pudieron enriquecer pistas para https://www.youtube.com/watch?v=857Za6w7BCk: Job was cancelled
+kotlinx.coroutines.JobCancellationException: Job was cancelled; job=SupervisorJobImpl{Cancelling}@9bfa83e
+
+2026-12-11 13:02:40.173 [yt-dlp] Actualización en segundo plano omitida: failed to update youtube-dl
+com.yausername.youtubedl_android.YoutubeDLException: failed to update youtube-dl
+	at com.yausername.youtubedl_android.YoutubeDL.updateYoutubeDL(YoutubeDL.kt:273)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YtDlpEngineInitializer$scheduleBackgroundUpdateCheckIfNeeded$1.invokeSuspend(YtDlpEngineInitializer.kt:85)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+Caused by: java.io.FileNotFoundException: https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest
+	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getInputStream(HttpURLConnectionImpl.java:259)
+	at com.android.okhttp.internal.huc.DelegatingHttpsURLConnection.getInputStream(DelegatingHttpsURLConnection.java:211)
+	at com.android.okhttp.internal.huc.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:30)
+	at java.net.URL.openStream(URL.java:1072)
+	at com.fasterxml.jackson.core.TokenStreamFactory._optimizedStreamFromURL(TokenStreamFactory.java:185)
+	at com.fasterxml.jackson.core.JsonFactory.createParser(JsonFactory.java:944)
+	at com.fasterxml.jackson.databind.ObjectMapper.readTree(ObjectMapper.java:2989)
+	at com.yausername.youtubedl_android.YoutubeDLUpdater.checkForUpdate(YoutubeDLUpdater.kt:65)
+	at com.yausername.youtubedl_android.YoutubeDLUpdater.update$library_release(YoutubeDLUpdater.kt:32)
+	at com.yausername.youtubedl_android.YoutubeDL.updateYoutubeDL(YoutubeDL.kt:271)
+	... 9 more
+
+2026-12-11 13:03:20.780 [YouTubeHub/Media3] HTTP 403 detectado; invalidando caché y re-resolviendo stream fresco (1 reintento): Source error
+androidx.media3.exoplayer.ExoPlaybackException: Source error
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:737)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:709)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loop(Looper.java:237)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 403
+	at androidx.media3.datasource.DefaultHttpDataSource.open(DefaultHttpDataSource.java:401)
+	at androidx.media3.datasource.DefaultDataSource.open(DefaultDataSource.java:275)
+	at androidx.media3.datasource.TeeDataSource.open(TeeDataSource.java:54)
+	at androidx.media3.datasource.cache.CacheDataSource.openNextSource(CacheDataSource.java:802)
+	at androidx.media3.datasource.cache.CacheDataSource.open(CacheDataSource.java:615)
+	at androidx.media3.datasource.StatsDataSource.open(StatsDataSource.java:87)
+	at androidx.media3.exoplayer.source.ProgressiveMediaPeriod$ExtractingLoadable.load(ProgressiveMediaPeriod.java:1085)
+	at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:450)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+	at java.lang.Thread.run(Thread.java:919)
+
+2026-12-11 13:03:21.164 [NewPipe] Nivel 1 (SignInConfirmNotBotException) falló para https://www.youtube.com/watch?v=857Za6w7BCk; pasando a Nivel 2: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.checkPlayabilityStatus(YoutubeStreamExtractor.java:895)
+	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.fetchVisionOsClient(YoutubeStreamExtractor.java:938)
+	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.onFetchPage(YoutubeStreamExtractor.java:834)
+	at org.schabi.newpipe.extractor.Extractor.fetchPage(Extractor.java:65)
+	at org.schabi.newpipe.extractor.stream.StreamInfo.getInfo(StreamInfo.java:95)
+	at org.schabi.newpipe.extractor.stream.StreamInfo.getInfo(StreamInfo.java:89)
+	at org.schabi.newpipe.extractor.stream.StreamInfo.getInfo(StreamInfo.java:83)
+	at com.cdgapp.plexoh.data.engines.newpipe.NewPipeMediaEngine.extractNewPipePlaybackSources(NewPipeMediaEngine.kt:1106)
+	at com.cdgapp.plexoh.data.engines.newpipe.NewPipeMediaEngine.access$extractNewPipePlaybackSources(NewPipeMediaEngine.kt:166)
+	at com.cdgapp.plexoh.data.engines.newpipe.NewPipeMediaEngine$resolveShortPlaybackSources$2.invokeSuspend(NewPipeMediaEngine.kt:1021)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:589)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:823)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:720)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:707)
+
+2026-12-11 13:04:03.106 [YouTubeHub/Media3] Error de reproducción: Source error
+androidx.media3.exoplayer.ExoPlaybackException: Source error
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:737)
+	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:709)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loop(Looper.java:237)
+	at android.os.HandlerThread.run(HandlerThread.java:67)
+Caused by: androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 403
+	at androidx.media3.datasource.DefaultHttpDataSource.open(DefaultHttpDataSource.java:401)
+	at androidx.media3.datasource.DefaultDataSource.open(DefaultDataSource.java:275)
+	at androidx.media3.datasource.TeeDataSource.open(TeeDataSource.java:54)
+	at androidx.media3.datasource.cache.CacheDataSource.openNextSource(CacheDataSource.java:802)
+	at androidx.media3.datasource.cache.CacheDataSource.open(CacheDataSource.java:615)
+	at androidx.media3.datasource.StatsDataSource.open(StatsDataSource.java:87)
+	at androidx.media3.exoplayer.source.ProgressiveMediaPeriod$ExtractingLoadable.load(ProgressiveMediaPeriod.java:1085)
+	at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:450)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+	at java.lang.Thread.run(Thread.java:919)
+

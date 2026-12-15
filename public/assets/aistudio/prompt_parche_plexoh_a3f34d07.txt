@@ -1,0 +1,166 @@
+================================================================================
+INSTRUCCIONES PARA LA IA (MODO PARCHE QUIRÚRGICO)
+================================================================================
+Actúa como un desarrollador Android senior especialista en Kotlin, Jetpack Compose, AndroidX MediaRouter, Media3 (ExoPlayer), yt-dlp y NewPipeExtractor.
+
+Tu objetivo es corregir ÚNICAMENTE los errores listados en la sección "LOGS DE ERRORES COMPLETOS" e implementar el soporte solicitado para múltiples archivos de cookies con detección automática de sesiones.
+
+REGLAS ESTRICTAS (OBLIGATORIO CUMPLIR):
+1. NO ejecutes ningún comando de compilación (prohibido correr `./gradlew`, `build`, `assemble`, `sync` o tests).
+2. NO modifiques, refactorices ni borres ninguna función, diseño o pantalla que no esté directamente involucrada en estas tareas.
+3. En la pantalla "Ajustes y Librerías", modifica ÚNICAMENTE el bloque/sección de gestión de cookies para agregar el soporte múltiple y el indicador de sesiones detectadas; deja el resto de la pantalla intacto.
+4. Muestra únicamente los cambios exactos (diff o fragmentos modificados) y explica brevemente qué corregiste en cada archivo.
+
+--------------------------------------------------------------------------------
+TAREAS A REALIZAR:
+--------------------------------------------------------------------------------
+
+TAREA 1: Corregir Crash Fatal en `CastPickerSheet.kt` (línea 114)
+- Causa: `java.lang.IllegalArgumentException: background can not be translucent: #0` dentro de `MediaRouteButton.<init>`. Al instanciarse dentro de un `AndroidView` en un BottomSheet/Dialog de Compose, `MediaRouterThemeHelper` recibe un fondo transparente (`#0`) y falla al calcular el contraste.
+- Acción:
+  a) En `res/values/themes.xml` (o el archivo de estilos correspondiente), agrega un tema hijo opaco (heredando de `Theme.Material3.DayNight` o `Theme.AppCompat.NoActionBar`) que defina explícitamente un color de fondo totalmente opaco: `<item name="android:colorBackground">#121212</item>`.
+  b) En `com/cdgapp/plexoh/ui/components/CastPickerSheet.kt` (alrededor de la línea 114), envuelve el `context` dentro del `factory` del `AndroidView` usando `android.view.ContextThemeWrapper(context, R.style.TuTemaOpaco)` antes de pasarlo a `MediaRouteButton(themedContext)`.
+
+TAREA 2: Actualizar `NewPipeExtractor` a `v0.27.1` y corregir `SignInConfirmNotBotException` / `StreamExtractException`
+- Causa: En `NewPipeMediaEngine.kt:327`, `StreamInfo.getInfo()` falla con `LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"` y `Could not get any stream` porque la versión embebida de NewPipeExtractor (`v0.26.5`) está desactualizada frente a los cambios de YouTube (`v0.27.1` ya disponible).
+- Acción:
+  a) Busca la dependencia de `NewPipeExtractor` en `build.gradle`, `build.gradle.kts` o `gradle/libs.versions.toml` y cambia únicamente la versión de `v0.26.5` a `v0.27.1`. No toques ninguna otra dependencia.
+  b) En `NewPipeMediaEngine.kt`, asegúrate de que si `StreamInfo.getInfo()` lanza `SignInConfirmNotBotException` o `StreamExtractException` en Nivel 1, no aborte el flujo y pase limpiamente al Nivel 2 (WebView Sniffer) o fallback de `yt-dlp` (usando cookies si están disponibles).
+
+TAREA 3: Evitar cancelación prematura del Nivel 2 (`WebView Sniffer`) en `NewPipeMediaEngine.kt`
+- Causa: Cuando falla el extractor principal (Nivel 1), el respaldo `[NewPipe/WebSniffer]` (Nivel 2) lanza `kotlinx.coroutines.JobCancellationException: Job was cancelled; job=SupervisorJobImpl{Cancelling}` porque el scope de extracción cancela las tareas hijas antes de que el WebView termine de capturar el stream.
+- Acción:
+  a) Localiza la lógica del `Nivel 2 WebView Sniffer` y `resolveAudioUrl` en `NewPipeMediaEngine.kt`.
+  b) Ejecuta el WebView Sniffer en un contexto protegido (`withContext(NonCancellable)` o un `SupervisorJob` independiente vinculado al ciclo de vida adecuado) con un `withTimeoutOrNull(15_000L)`, evitando que la excepción de Nivel 1 cancele la corrutina antes de tiempo.
+
+TAREA 4: Manejo de `HTTP 403` en reproducción (`Media3 / ExoPlayer`)
+- Causa: `androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 403` en `MusicPlayer/Media3` y `AudioPlayer/Media3`. Las URLs directas de streams expiran o son rechazadas por falta de `User-Agent` o cabeceras HTTP válidas.
+- Acción:
+  a) Revisa la configuración de `DefaultHttpDataSource.Factory` en el reproductor Media3.
+  b) Asegúrate de configurar un `User-Agent` estándar de navegador/cliente válido y `setAllowCrossProtocolRedirects(true)`.
+  c) Si la reproducción falla con `InvalidResponseCodeException` (código `403`), implementa un reintento único (1 retry) forzando la re-resolución fresca de la URL del stream (invalidando la caché de URL anterior) antes de emitir el error definitivo al usuario.
+
+TAREA 5: Manejo de Cookies y Errores de Autenticación en `YoutubeDLMediaEngine.kt` y `SocialImageExtractor.kt`
+- Causa: En `YoutubeDLMediaEngine.kt` y `SocialImageExtractor.kt`, al descargar enlaces de Instagram (`empty media response` / `AUTH_REQUIRED`) y Facebook (`This video is age-restricted and requires authentication`), el motor intenta reintentar sin cookies o descarga páginas de login HTML en lugar de imágenes/videos, además de no manejar adecuadamente errores de red temporales (`No address associated with hostname` / `timed out`).
+- Acción:
+  a) En `YoutubeDLMediaEngine.kt`, verifica que el archivo `cookies.txt` maestro se pase correctamente mediante `--cookies` tanto en `extractMetadata` como en `executeDownloadRequest`, y que los reintentos "sin cookies" solo ocurran cuando el error no sea explícitamente de autenticación (`age-restricted`, `LOGIN_REQUIRED`, `empty media response` con cookies activas).
+  b) En `SocialImageExtractor.kt` (`downloadBinaryImage`, línea 435), asegura que si existen cookies configuradas para ese dominio, se envíen en la cabecera `Cookie` de la petición HTTP junto con un `User-Agent` de navegador móvil/escritorio, y si la respuesta devuelve `text/html` (pantalla de login), lance un error claro `AUTH_REQUIRED` indicando que las cookies de esa red social han expirado.
+  c) Para errores de red (`No address associated with hostname` o `timed out`), devuelve un mensaje accionable de error de conexión en lugar de fallar silenciosamente como falta de autenticación.
+
+TAREA 6: Soporte para Múltiples Archivos de Cookies y Detección Automática de Sesiones
+- Objetivo: Permitir al usuario cargar/acumular múltiples archivos `.txt` de cookies (o seleccionar varios a la vez) y mostrar automáticamente qué sesiones activas se detectaron.
+- Acción:
+  a) **Selector múltiple y fusión inteligente:**
+     - Permite seleccionar uno o varios archivos `.txt` (`ActivityResultContracts.OpenMultipleDocuments()` o botón "Agregar archivo de cookies" que sume sin borrar los anteriores, junto a un botón "Limpiar cookies").
+     - Crea un gestor/helper de cookies que valide que el contenido tenga formato Netscape HTTP Cookie File (`# Netscape HTTP Cookie File` o líneas tabuladas de 7 columnas). Si el usuario sube un nuevo archivo para un dominio ya existente (ej. actualiza Instagram), reemplaza las entradas antiguas de ese dominio y conserva las de otros dominios (ej. Facebook, YouTube, X/Twitter, TikTok), guardando todo unificado en un único `cookies.txt` maestro interno para que `yt-dlp` y `SocialImageExtractor` lo lean sin cambios de arquitectura.
+  b) **Detección automática de sesiones cargadas:**
+     - Analiza las líneas válidas del `cookies.txt` maestro buscando cookies críticas de sesión por plataforma:
+       * **Instagram:** dominio contiene `instagram.com` + cookie `sessionid` (y opcionalmente `ds_user_id`).
+       * **Facebook:** dominio contiene `facebook.com` + cookies `c_user` y `xs`.
+       * **YouTube / Google:** dominio contiene `youtube.com` o `google.com` + cookies `SID` / `__Secure-1PSID` / `LOGIN_INFO`.
+       * **TikTok:** dominio contiene `tiktok.com` + cookie `sessionid`.
+       * **X (Twitter):** dominio contiene `x.com` o `twitter.com` + cookie `auth_token`.
+     - Expón un estado reactivo (`StateFlow` o estado en Compose) con la lista de plataformas detectadas (ej. `["Instagram", "Facebook"]`) y muestra automáticamente en la sección de cookies de la UI un resumen claro (por ejemplo: *"Sesiones cargadas: Instagram, Facebook"* o badges/chips por red social). Si el archivo no contiene cookies de sesión válidas, muestra una advertencia clara indicando que el archivo no tiene tokens de inicio de sesión activos.
+
+================================================================================
+LOGS DE ERRORES COMPLETOS
+================================================================================
+
+2026-12-11 02:14:38.029 [NewPipe/WebSniffer] Nivel 2 WebView Sniffer falló para https://www.youtube.com/shorts/BSgGkQC_Gtk: Job was cancelled
+kotlinx.coroutines.JobCancellationException: Job was cancelled; job=SupervisorJobImpl{Cancelling}@3c841d3
+
+2026-12-11 02:16:31.773 [Crash] Hilo main: background can not be translucent: #0
+java.lang.IllegalArgumentException: background can not be translucent: #0
+	at androidx.core.graphics.ColorUtils.calculateContrast(ColorUtils.java:174)
+	at androidx.mediarouter.app.MediaRouterThemeHelper.getControllerColor(MediaRouterThemeHelper.java:179)
+	at androidx.mediarouter.app.MediaRouterThemeHelper.getRouterThemeId(MediaRouterThemeHelper.java:314)
+	at androidx.mediarouter.app.MediaRouterThemeHelper.createThemedButtonContext(MediaRouterThemeHelper.java:109)
+	at androidx.mediarouter.app.MediaRouteButton.<init>(MediaRouteButton.java:137)
+	at androidx.mediarouter.app.MediaRouteButton.<init>(MediaRouteButton.java:132)
+	at androidx.mediarouter.app.MediaRouteButton.<init>(MediaRouteButton.java:128)
+	at com.cdgapp.plexoh.ui.components.CastPickerSheetKt$CastPickerSheet$4.invoke$lambda$8$lambda$2$lambda$1(CastPickerSheet.kt:114)
+	at com.cdgapp.plexoh.ui.components.CastPickerSheetKt$CastPickerSheet$4.$r8$lambda$gH2m1M7ZhxLh9MuD34XOXW3ZEpQ(Unknown Source:0)
+	at com.cdgapp.plexoh.ui.components.CastPickerSheetKt$CastPickerSheet$4$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+	at androidx.compose.ui.viewinterop.ViewFactoryHolder.<init>(AndroidView.android.kt:344)
+	at androidx.compose.ui.viewinterop.AndroidView_androidKt$createAndroidViewNodeFactory$1$1.invoke(AndroidView.android.kt:275)
+	at androidx.compose.ui.viewinterop.AndroidView_androidKt$createAndroidViewNodeFactory$1$1.invoke(AndroidView.android.kt:274)
+	at androidx.compose.runtime.changelist.Operation$InsertNodeFixup.execute(Operation.kt:585)
+	at androidx.compose.runtime.changelist.Operations.executeAndFlushAllPendingOperations(Operations.kt:310)
+	at androidx.compose.runtime.changelist.FixupList.executeAndFlushAllPendingFixups(FixupList.kt:50)
+	at androidx.compose.runtime.changelist.Operation$InsertSlotsWithFixups.execute(Operation.kt:552)
+	at androidx.compose.runtime.changelist.Operations.executeAndFlushAllPendingOperations(Operations.kt:310)
+	at androidx.compose.runtime.changelist.ChangeList.executeAndFlushAllPendingChanges(ChangeList.kt:81)
+	at androidx.compose.runtime.CompositionImpl.applyChangesInLocked(Composition.kt:984)
+	at androidx.compose.runtime.CompositionImpl.applyChanges(Composition.kt:1013)
+	at androidx.compose.runtime.Recomposer.composeInitial$runtime_release(Recomposer.kt:1150)
+	at androidx.compose.runtime.ComposerImpl$CompositionContextImpl.composeInitial$runtime_release(ComposerImpl.kt:3876)
+	at androidx.compose.runtime.CompositionImpl.composeInitial(Composition.kt:649)
+	at androidx.compose.runtime.CompositionImpl.setContent(Composition.kt:635)
+	at androidx.compose.ui.platform.WrappedComposition$setContent$1.invoke(Wrapper.android.kt:133)
+	at androidx.compose.ui.platform.WrappedComposition$setContent$1.invoke(Wrapper.android.kt:124)
+	at androidx.compose.ui.platform.AndroidComposeView.setOnViewTreeOwnersAvailable(AndroidComposeView.android.kt:1626)
+	at androidx.compose.ui.platform.WrappedComposition.setContent(Wrapper.android.kt:124)
+	at androidx.compose.ui.platform.WrappedComposition.onStateChanged(Wrapper.android.kt:180)
+	at androidx.lifecycle.LifecycleRegistry$ObserverWithState.dispatchEvent(LifecycleRegistry.jvm.kt:320)
+	at androidx.lifecycle.LifecycleRegistry.addObserver(LifecycleRegistry.jvm.kt:198)
+	at androidx.compose.ui.platform.WrappedComposition$setContent$1.invoke(Wrapper.android.kt:131)
+	at androidx.compose.ui.platform.WrappedComposition$setContent$1.invoke(Wrapper.android.kt:124)
+	at androidx.compose.ui.platform.AndroidComposeView.onAttachedToWindow(AndroidComposeView.android.kt:1707)
+	at android.view.View.dispatchAttachedToWindow(View.java:21308)
+	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:4239)
+	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:4246)
+	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:4246)
+	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:4246)
+	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:4246)
+	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:2547)
+	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2201)
+	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:9000)
+	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:996)
+	at android.view.Choreographer.doCallbacks(Choreographer.java:794)
+	at android.view.Choreographer.doFrame(Choreographer.java:729)
+	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:981)
+	at android.os.Handler.handleCallback(Handler.java:883)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loop(Looper.java:237)
+	at android.app.ActivityThread.main(ActivityThread.java:7948)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1075)
+
+2026-12-11 02:17:06.426 [MusicPlayer/NewPipe] No se pudo resolver el audio: Could not get any stream. See error variable to get further details.
+org.schabi.newpipe.extractor.stream.StreamInfo$StreamExtractException: Could not get any stream. See error variable to get further details.
+	at org.schabi.newpipe.extractor.stream.StreamInfo.extractStreams(StreamInfo.java:192)
+	at org.schabi.newpipe.extractor.stream.StreamInfo.getInfo(StreamInfo.java:99)
+	at com.cdgapp.plexoh.data.engines.newpipe.NewPipeMediaEngine$resolveAudioUrl$2.invokeSuspend(NewPipeMediaEngine.kt:327)
+
+2026-12-11 02:17:11.463 [MusicPlayer/NewPipe] No se pudo resolver el audio: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException: YouTube probably temporarily blocked anonymous watch access with this IP , got error LOGIN_REQUIRED: "Sign in to confirm that you're not a bot"
+	at org.schabi.newpipe.extractor.services.youtube.extractors.YoutubeStreamExtractor.checkPlayabilityStatus(YoutubeStreamExtractor.java:894)
+	at com.cdgapp.plexoh.data.engines.newpipe.NewPipeMediaEngine$resolveAudioUrl$2.invokeSuspend(NewPipeMediaEngine.kt:327)
+
+2026-12-11 02:50:24.513 [MusicPlayer/Media3] Error de reproducción: Source error
+androidx.media3.exoplayer.ExoPlaybackException: Source error
+Caused by: androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 403
+	at androidx.media3.datasource.DefaultHttpDataSource.open(DefaultHttpDataSource.java:401)
+
+2026-12-11 03:17:55.691 [yt-dlp] Error extracción: ERROR: [facebook] 1164174665340021: This video is age-restricted and requires authentication. Use --cookies-from-browser or --cookies for the authentication.
+java.lang.IllegalStateException: ERROR: [facebook] 1164174665340021: This video is age-restricted and requires authentication. Use --cookies-from-browser or --cookies for the authentication.
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.wrapActionableErrorIfNeeded(YoutubeDLMediaEngine.kt:1697)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$extractMetadata$2.invokeSuspend(YoutubeDLMediaEngine.kt:215)
+
+2026-12-11 03:23:33.043 [AudioPlayer/Media3] Error de reproducción: Source error
+androidx.media3.exoplayer.ExoPlaybackException: Source error
+Caused by: androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 403
+	at androidx.media3.datasource.DefaultHttpDataSource.open(DefaultHttpDataSource.java:401)
+
+2026-12-11 03:28:36.131 [yt-dlp] Reintentando metadatos sin cookies: ERROR: [Instagram] DgvnoDLyvhn: Instagram sent an empty media response. Check if this post is accessible in your browser without being logged-in. If it is not, then use --cookies-from-browser or --cookies for the authentication.
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:439)
+
+2026-12-11 03:30:21.382 [yt-dlp] Timeout en extracción; reintentando...: ERROR: [Instagram] DgxgwNdiM7D: Unable to download webpage: [Errno 7] No address associated with hostname (caused by TransportError('[Errno 7] No address associated with hostname'))
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine$executeCancellableMetadataCommand$4$waiterThread$1.run(YoutubeDLMediaEngine.kt:439)
+
+2026-12-11 03:34:13.180 [yt-dlp] Error de descarga a638bb96-2780-42b3-aa2c-045e7b0192a0: AUTH_REQUIRED: No se pudo descargar la imagen o carrusel. Si es privado, inicia sesión en el navegador. (El enlace no devolvió una imagen descargable)
+Caused by: java.lang.IllegalStateException: El enlace no devolvió una imagen descargable
+	at com.cdgapp.plexoh.data.engines.SocialImageExtractor.downloadBinaryImage(SocialImageExtractor.kt:435)
+	at com.cdgapp.plexoh.data.engines.SocialImageExtractor$extractAndDownload$2.invokeSuspend(SocialImageExtractor.kt:216)
+	at com.cdgapp.plexoh.data.engines.ytdlp.YoutubeDLMediaEngine.downloadSocialImages(YoutubeDLMediaEngine.kt:1708)

@@ -1,0 +1,51 @@
+Actúa como un Desarrollador Senior Especialista en Android (Kotlin, Jetpack Compose, Media3/ExoPlayer, Coroutines). Necesito que realices una serie de mejoras, correcciones y nuevas funciones en mi proyecto Plexoh, adaptándote estrictamente a las convenciones, nombres de paquetes, temas visuales, ViewModels y gestores de estado que ya existen en el código base para garantizar máxima compatibilidad y cero regresiones.
+
+⚠️ REGLAS ESTRICTAS DE EJECUCIÓN (OBLIGATORIAS)
+
+1. Fase 1 — Análisis profundo primero (SIN modificar nada todavía): Antes de escribir, crear o modificar una sola línea de código, analiza todas las funciones, archivos, módulos, actividades, servicios, ViewModels y pantallas actuales del proyecto (especialmente YouTube Hub, Shorts, Plexoh Music Hub, el gestor de descargas, el lector del portapapeles y las actividades de Compartir en AndroidManifest.xml).
+2. Fase 2 — Plan de cambios: Preséntame un resumen claro de lo que encontraste en la arquitectura actual y lista exactamente qué archivos vas a tocar y qué cambios mínimos harás en cada uno.
+3. PROHIBIDO REFACTORIZAR O AGREGAR DEPENDENCIAS EXTERNAS: NO refactorices código que ya funciona, NO cambies nombres de clases/métodos existentes, NO reescribas archivos completos y NO agregues SDKs, librerías ni referencias de Google AI Studio ni de terceros. Haz únicamente ediciones quirúrgicas adaptadas al código actual.
+4. Cero eliminaciones destructivas: No elimines funciones existentes ni rompas la persistencia de preferencias (DataStore / SharedPreferences).
+5. PROHIBIDO COMPILAR: NO ejecutes comandos de compilación ni Gradle (./gradlew, assembleDebug, etc.). Limítate exclusivamente a analizar y editar el código fuente de forma limpia y sin errores de sintaxis.
+
+1. Nueva Función en Menú Compartir: "Descargar con Plexoh" + Respaldo en "Cola de Captura"
+
+• Nuevo acceso directo en AndroidManifest.xml: Conserva intacta la entrada existente de "Guardar en cola con Plexoh" (Intent.ACTION_SEND / text/plain) y añade una segunda entrada independiente en el menú compartir de Android llamada "Descargar con Plexoh" (mediante activity-alias o actividad dedicada transparente/flotante).
+• Lógica de calidad predeterminada y respaldo inteligente:
+	• En Configuración (menú lateral de YouTube Hub), permite elegir si "Descargar con Plexoh" pregunta siempre o usa una calidad predeterminada fija (por ejemplo, 1080p, 720p o 480p).
+	• Cuando hay una calidad predeterminada activa (ej. 1080p): Al compartir con "Descargar con Plexoh", intenta iniciar la descarga en esa calidad exacta en segundo plano. Si esa calidad no está disponible en el video o falla la extracción rápida, no descargues una calidad inferior ni pierdas el enlace: envíalo automáticamente a la Cola de Captura (reutilizando exactamente la misma lógica/repositorio de "Guardar en cola con Plexoh") y notifica brevemente con un Toast (ej. "1080p no disponible • Guardado en Cola de Captura").
+• Ventana flotante de selección rápida (cuando está en modo preguntar / manual):
+	• Muestra una ventana flotante compacta con el estilo oscuro y acentos verde lima de la app (sin abrir la actividad principal) que incluya:
+		• Metadatos del video: Miniatura, título y duración.
+		• Calidades de solo video disponibles: Botones seleccionables para 480p, 720p y 1080p (mostrando solo las disponibles para ese enlace).
+		• Interruptor de preferencia: Un toggle para fijar la calidad elegida como predeterminada (con el subtítulo indicando que, si no está disponible o falla, se guardará en Cola de Captura).
+		• Botón principal ("Descargar ahora") y un acceso rápido para enviarlo manualmente a la Cola de Captura.
+
+2. Reorganización de Ajustes y Limpieza de UI (YouTube Hub y Shorts)
+
+• Eliminar botón duplicado: Quita el ícono de engranaje (Ajustes) ubicado a la derecha de la barra "Buscar en YouTube Hub...", dejando únicamente el botón Configuración al final del menú lateral desplegable.
+• Unificar color de selección: En el menú lateral de YouTube Hub, cambia el resaltado azul del ítem activo (como "Videos") al color verde lima característico de la interfaz.
+• Mover ajustes de reproducción a Opciones de reproducción (Videos): Traslada los interruptores específicos de reproducción desde Ajustes de YouTube Hub hacia el panel Opciones de reproducción del reproductor de video (el botón de sliders/hamburguesa superior derecho), integrándolos ordenadamente junto a Idioma, Calidad, Subtítulos y Velocidad. Mueve allí: SponsorBlock, Bloquear anuncios y rastreadores, Reproducción en segundo plano, Picture-in-Picture, Gestos del reproductor, Auto-reproducir siguiente Video y Controles visibles en Videos (Me gusta, Comentarios, Compartir).
+• Panel propio en Shorts: Haz que el botón de opciones en Shorts abra su propio panel Opciones de reproducción dedicado a Shorts, incluyendo Auto-avanzar Shorts al terminar, Controles visibles en Shorts (Me gusta, Comentarios, Compartir) y sus opciones de calidad/velocidad.
+• Depurar Configuración general: Deja en la pantalla Ajustes de YouTube Hub (menú lateral) únicamente las preferencias globales del feed y descargas: Pestaña inicial (Videos/Shorts), Calidad de descarga / Descargar con Plexoh, Categorías y Sugerencia de inicio.
+
+3. Reproducción en Segundo Plano con Controles (YouTube Hub y Plexoh Music Hub)
+
+• Continuidad real al salir: Al navegar hacia atrás desde un video en YouTube Hub, cambiar de sección, salir de la app (Home/Recientes) o apagar la pantalla, el audio debe continuar reproduciéndose en segundo plano (siempre que Reproducción en segundo plano esté activo en YouTube Hub, y siempre activo por defecto en Plexoh Music Hub).
+• Evitar pausas accidentales en ciclo de vida: Revisa los DisposableEffect y callbacks (onDispose, onStop) de las pantallas de video y música para asegurar que no pausen ni liberen (release()) el reproductor al abandonar la pantalla si el modo segundo plano está habilitado.
+• Servicio multimedia y controles persistentes: Vincula tanto YouTube Hub como Plexoh Music Hub a un MediaSessionService en primer plano (foregroundServiceType="mediaPlayback") que exponga la notificación MediaStyle del sistema con título, miniatura/carátula, barra de progreso y controles funcionales (Anterior, Reproducir/Pausar, Siguiente y Cerrar), manteniendo sincronizado el MiniPlayer dentro de la app.
+• Exclusividad de foco de audio (AudioFocus): Garantiza que al iniciar reproducción en YouTube Hub se pause automáticamente Plexoh Music Hub (y viceversa) para evitar superposición de audio.
+
+4. Control Estricto del Lector del Portapapeles (ClipboardManager)
+
+• Desactivar lectura automática: Elimina cualquier lectura o detección automática del portapapeles en onResume, onWindowFocusChanged, LaunchedEffect o listeners globales al abrir o volver a la app. Si el usuario no toca explícitamente un botón de acción, la app no debe leer ni mostrar alertas/diálogos por enlaces copiados externamente.
+• Activación exclusivamente manual: Permite leer el portapapeles únicamente cuando el usuario presione explícitamente un botón de "Copiar enlace" / "Pegar enlace" dentro de la app (además del flujo nativo Intent.ACTION_SEND desde el menú Compartir).
+
+5. Carga Rápida, Buffering y Barra de Progreso
+
+• Optimización de inicio y búfer: Revisa la configuración de carga (DefaultLoadControl y precarga de streams) en YouTube Hub y Shorts para reducir el tiempo de arranque de los videos, y asegúrate de precargar el siguiente Short en segundo plano liberando los anteriores.
+• Barra de progreso y búfer visual: Verifica que la barra de reproducción (seekbar) muestre en tiempo real tanto el progreso actual (currentPosition) como el progreso precargado en búfer (bufferedPosition / barra secundaria blanca).
+
+6. Corrección de Bug en Notificación de Descarga
+
+• Corrige el gestor o servicio de descargas para que el texto de la notificación ("Descargando • 0%") actualice dinámicamente su porcentaje numérico utilizando exactamente la misma variable entera de progreso que alimenta la barra verde de progreso.
